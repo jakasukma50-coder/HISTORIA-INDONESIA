@@ -1,685 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="HISTORIA INDONESIA - Ensiklopedia sejarah Indonesia dari masa praaksara hingga era reformasi.">
-<title>HISTORIA INDONESIA | Ensiklopedia Sejarah</title>
-
-<style>
-:root {
-  --red:#b4232f;
-  --navy:#172b4d;
-  --gold:#d6a84f;
-  --ink:#202938;
-  --muted:#667085;
-  --paper:#f7f5f0;
-  --white:#fff;
-}
-
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  font-family:Inter,Segoe UI,Arial,sans-serif;
-  color:var(--ink);
-  background:var(--paper);
-  line-height:1.65;
-}
-a { color:inherit; }
-
-.top {
-  background:var(--navy);
-  color:#fff;
-  padding:8px 6%;
-  font-size:12px;
-  letter-spacing:.08em;
-}
-
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#fff;
-  border-bottom:1px solid #e8e8e8;
-}
-
-.nav {
-  max-width:1180px;
-  margin:auto;
-  padding:14px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  text-decoration:none;
-}
-
-.emblem {
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:linear-gradient(#c92a36 0 50%,#fff 50%);
-  border:1px solid #ddd;
-  display:grid;
-  place-items:center;
-  color:var(--navy);
-  font-weight:900;
-  font-size:10px;
-}
-
-.brand strong {
-  display:block;
-  color:var(--navy);
-  font-size:16px;
-  letter-spacing:.04em;
-}
-
-.brand small {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:.12em;
-}
-
-nav {
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
-nav a {
-  text-decoration:none;
-  font-size:13px;
-  font-weight:650;
-  color:#344054;
-}
-
-nav a:hover { color:var(--red); }
-
-.hero {
-  background:
-  linear-gradient(115deg,rgba(13,31,57,.94),rgba(13,31,57,.68)),
-  url('https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1800&q=85')
-  center/cover;
-  color:#fff;
-}
-
-.hero-inner {
-  max-width:1180px;
-  margin:auto;
-  padding:90px 22px 84px;
-}
-
-.eyebrow {
-  color:#f0c66e;
-  font-weight:800;
-  letter-spacing:.18em;
-  font-size:12px;
-}
-
-.hero h1 {
-  font-family:Georgia,serif;
-  font-size:clamp(40px,7vw,76px);
-  line-height:1.05;
-  max-width:760px;
-  margin:16px 0;
-}
-
-.hero p {
-  max-width:650px;
-  color:#e6eaf0;
-  font-size:17px;
-}
-
-.actions {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:26px;
-}
-
-.btn {
-  display:inline-block;
-  padding:12px 19px;
-  border-radius:5px;
-  text-decoration:none;
-  font-weight:750;
-  font-size:14px;
-}
-
-.primary {
-  background:var(--gold);
-  color:#172b4d;
-}
-
-.secondary {
-  border:1px solid #ffffff80;
-  color:#fff;
-}
-
-.wrap {
-  max-width:1180px;
-  margin:auto;
-  padding:58px 22px;
-}
-
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:20px;
-  margin-bottom:25px;
-}
-
-.section-head h2 {
-  font:700 clamp(27px,4vw,38px) Georgia,serif;
-  color:var(--navy);
-  margin:0;
-}
-
-.section-head p {
-  margin:6px 0 0;
-  color:var(--muted);
-  max-width:600px;
-}
-
-.search {
-  width:min(100%,340px);
-  padding:12px 14px;
-  border:1px solid #d0d5dd;
-  border-radius:6px;
-  font-size:14px;
-  background:#fff;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.card {
-  background:#fff;
-  border:1px solid #e8e5df;
-  border-radius:9px;
-  padding:22px;
-  box-shadow:0 5px 18px #18223008;
-  transition:.2s;
-  cursor:pointer;
-}
-
-.card:hover {
-  transform:translateY(-4px);
-  box-shadow:0 12px 28px #18223018;
-  border-color:var(--gold);
-}
-
-.card:focus-visible {
-  outline:3px solid var(--gold);
-  outline-offset:3px;
-}
-
-.year {
-  font-size:12px;
-  color:var(--red);
-  font-weight:850;
-  letter-spacing:.1em;
-}
-
-.card h3 {
-  font:700 22px Georgia,serif;
-  color:var(--navy);
-  margin:7px 0;
-}
-
-.card p {
-  color:#596579;
-  font-size:14px;
-  margin:0 0 12px;
-}
-
-.tag {
-  display:inline-block;
-  background:#f8eeee;
-  color:#9c2530;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:750;
-}
-
-.card-action {
-  display:block;
-  color:var(--red);
-  font-size:13px;
-  font-weight:800;
-  margin-top:15px;
-}
-
-.timeline {
-  border-left:2px solid #d9b66c;
-  margin:10px 0 0 9px;
-  padding-left:26px;
-}
-
-.event {
-  position:relative;
-  padding:0 0 26px;
-}
-
-.event:before {
-  content:"";
-  position:absolute;
-  left:-33px;
-  top:7px;
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--red);
-  border:3px solid var(--paper);
-}
-
-.event b { color:var(--navy); }
-
-.event p {
-  margin:3px 0;
-  color:#596579;
-}
-
-.feature {
-  background:var(--navy);
-  color:#fff;
-}
-
-.feature .wrap {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
-  align-items:center;
-}
-
-.feature h2 {
-  font:700 36px Georgia,serif;
-  margin:0 0 12px;
-}
-
-.feature p { color:#d8dfeb; }
-
-.quote {
-  border-left:3px solid var(--gold);
-  padding:8px 0 8px 20px;
-  font:italic 22px Georgia,serif;
-  color:#f4d99c;
-}
-
-.sources {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.source {
-  background:#fff;
-  padding:16px;
-  border-radius:7px;
-  border:1px solid #e8e5df;
-}
-
-.source a {
-  color:#9e2630;
-  font-weight:750;
-  text-decoration:none;
-}
-
-.source small {
-  display:block;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.notice {
-  font-size:12px;
-  color:#667085;
-  margin-top:20px;
-}
-
-/* HALAMAN MATERI SEJARAH */
-
-.detail-page {
-  display:none;
-  min-height:70vh;
-  background:#fff;
-  padding:45px 22px 65px;
-}
-
-.detail-content {
-  max-width:850px;
-  margin:auto;
-}
-
-.back-button {
-  display:inline-block;
-  padding:10px 17px;
-  margin-bottom:30px;
-  background:var(--navy);
-  color:white;
-  border:0;
-  border-radius:6px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-.back-button:hover {
-  background:var(--red);
-}
-
-.detail-content h1 {
-  font:700 clamp(32px,5vw,46px) Georgia,serif;
-  color:var(--navy);
-  line-height:1.2;
-  margin:12px 0 18px;
-}
-
-.detail-content h2 {
-  font:700 25px Georgia,serif;
-  color:var(--navy);
-  margin-top:30px;
-}
-
-.detail-content p,
-.detail-content li {
-  color:#475467;
-  line-height:1.9;
-  font-size:16px;
-}
-
-.detail-content ul {
-  padding-left:24px;
-}
-
-.detail-intro {
-  background:#f7f5f0;
-  border-left:4px solid var(--gold);
-  padding:18px 22px;
-  border-radius:5px;
-  margin:22px 0;
-}
-
-.detail-note {
-  background:#f8eeee;
-  padding:16px 20px;
-  border-radius:7px;
-  margin-top:30px;
-  color:#694047;
-  font-size:13px;
-}
-
-footer {
-  background:#101f36;
-  color:#d9e0ea;
-  padding:28px 22px;
-  text-align:center;
-  font-size:12px;
-}
-
-footer strong { color:#fff; }
-
-@media(max-width:850px) {
-  .grid { grid-template-columns:repeat(2,1fr); }
-  .feature .wrap { grid-template-columns:1fr; }
-  nav { gap:10px; }
-  .nav {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-}
-
-@media(max-width:560px) {
-  .grid,.sources { grid-template-columns:1fr; }
-  .section-head {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  .hero-inner { padding:65px 22px; }
-  .brand small { font-size:9px; }
-}
-</style>
-</head>
-
-<body>
-
-<div class="top">
-  PORTAL EDUKASI • SEJARAH DAN WARISAN NUSANTARA
-</div>
-
-<header>
-<div class="nav">
-  <a class="brand" href="#beranda">
-    <span class="emblem">ID</span>
-    <span>
-      <strong>HISTORIA INDONESIA</strong>
-      <small>ENSIKLOPEDIA SEJARAH NUSANTARA</small>
-    </span>
-  </a>
-
-  <nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#periode">Periode Sejarah</a>
-    <a href="#linimasa">Linimasa</a>
-    <a href="#sumber">Referensi</a>
-  </nav>
-</div>
-</header>
-
-<main>
-
-<section class="hero" id="beranda">
-<div class="hero-inner">
-  <div class="eyebrow">MERAWAT INGATAN • MEMAHAMI IDENTITAS</div>
-  <h1>Menelusuri Jejak Panjang Sejarah Indonesia</h1>
-  <p>
-    Dari kehidupan manusia purba, kejayaan kerajaan Nusantara,
-    masa kolonial, perjuangan kemerdekaan, hingga perjalanan
-    Indonesia modern. Kenali peristiwa dan tokoh yang membentuk bangsa.
-  </p>
-  <div class="actions">
-    <a class="btn primary" href="#periode">Jelajahi Sejarah</a>
-    <a class="btn secondary" href="#linimasa">Lihat Linimasa</a>
-  </div>
-</div>
-</section>
-
-<section class="wrap" id="periode">
-<div class="section-head">
-  <div>
-    <h2>Perjalanan Sejarah</h2>
-    <p>Pilih periode untuk mulai belajar. Tekan salah satu kartu untuk membuka materi lengkap.</p>
-  </div>
-  <input id="search" class="search" type="search"
-    placeholder="Cari periode atau peristiwa..."
-    aria-label="Cari materi sejarah">
-</div>
-
-<div class="grid" id="cards">
-
-<article class="card" tabindex="0" role="button" data-index="0">
-  <span class="year">MASA PRAAKSARA</span>
-  <h3>Awal Kehidupan Nusantara</h3>
-  <p>Mengenal manusia purba, migrasi nenek moyang, kehidupan berburu dan meramu, bercocok tanam, serta tradisi megalitik.</p>
-  <span class="tag">Prasejarah</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="1">
-  <span class="year">ABAD KE-4 – KE-15</span>
-  <h3>Kerajaan Hindu-Buddha</h3>
-  <p>Perkembangan Kutai, Tarumanegara, Sriwijaya, Mataram Kuno, Kediri, Singhasari, dan Majapahit serta warisan budaya dan prasastinya.</p>
-  <span class="tag">Kerajaan</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="2">
-  <span class="year">SEKITAR ABAD KE-13 DAN SETERUSNYA</span>
-  <h3>Kesultanan Islam</h3>
-  <p>Perdagangan maritim dan penyebaran Islam, serta perkembangan Samudra Pasai, Aceh, Demak, Banten, Mataram Islam, Gowa-Tallo, Ternate, dan Tidore.</p>
-  <span class="tag">Islamisasi</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="3">
-  <span class="year">ABAD KE-16 – 1942</span>
-  <h3>Kolonialisme dan Perlawanan</h3>
-  <p>Kedatangan bangsa Eropa, VOC, pemerintahan kolonial, tanam paksa, perubahan sosial-ekonomi, dan berbagai perlawanan di Nusantara.</p>
-  <span class="tag">Kolonial</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="4">
-  <span class="year">1908 – 1942</span>
-  <h3>Pergerakan Nasional</h3>
-  <p>Kebangkitan organisasi modern, pers, pendidikan, Sumpah Pemuda 1928, dan tumbuhnya gagasan persatuan Indonesia.</p>
-  <span class="tag">Nasionalisme</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="5">
-  <span class="year">1942 – 1945</span>
-  <h3>Pendudukan Jepang</h3>
-  <p>Perubahan pemerintahan dan kehidupan masyarakat pada masa perang, pengerahan tenaga, organisasi bentukan Jepang, serta proses menuju kemerdekaan.</p>
-  <span class="tag">Perang Dunia II</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="6">
-  <span class="year">17 AGUSTUS 1945</span>
-  <h3>Proklamasi Kemerdekaan</h3>
-  <p>Peristiwa Rengasdengklok, perumusan teks proklamasi, pembacaan proklamasi, dan pembentukan perangkat awal negara.</p>
-  <span class="tag">Kemerdekaan</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="7">
-  <span class="year">1945 – 1949</span>
-  <h3>Mempertahankan Kemerdekaan</h3>
-  <p>Perjuangan diplomasi dan fisik, antara lain Pertempuran Surabaya, Linggarjati, Renville, Serangan Umum 1 Maret, dan Konferensi Meja Bundar.</p>
-  <span class="tag">Revolusi</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="8">
-  <span class="year">1949 – 1966</span>
-  <h3>Demokrasi Liberal dan Terpimpin</h3>
-  <p>Dinamika parlementer, Pemilu 1955, Dekrit Presiden 1959, Demokrasi Terpimpin, serta gejolak politik dan ekonomi.</p>
-  <span class="tag">Orde Lama</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="9">
-  <span class="year">1966/1967 – 1998</span>
-  <h3>Masa Orde Baru</h3>
-  <p>Pembangunan dan pertumbuhan ekonomi, sentralisasi kekuasaan, dinamika sosial-politik, krisis 1997–1998, dan berakhirnya pemerintahan Soeharto.</p>
-  <span class="tag">Orde Baru</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-<article class="card" tabindex="0" role="button" data-index="10">
-  <span class="year">1998 – SEKARANG</span>
-  <h3>Era Reformasi</h3>
-  <p>Perubahan politik pasca-1998, amandemen UUD 1945, pemilu langsung, otonomi daerah, kebebasan pers, dan tantangan Indonesia kontemporer.</p>
-  <span class="tag">Reformasi</span>
-  <span class="card-action">Baca materi →</span>
-</article>
-
-</div>
-
-<p id="empty" class="notice" hidden>
-  Topik tidak ditemukan. Coba kata kunci lain.
-</p>
-</section>
-
-<!-- HALAMAN MATERI YANG AKAN MUNCUL SAAT KARTU DIKLIK -->
-<section class="detail-page" id="detailPage">
-  <div class="detail-content">
-    <button class="back-button" id="backButton">
-      ← Kembali ke Daftar Sejarah
-    </button>
-    <div class="eyebrow">ENSIKLOPEDIA SEJARAH INDONESIA</div>
-    <h1 id="detailTitle"></h1>
-    <div id="detailText"></div>
-  </div>
-</section>
-
-<section class="feature" id="linimasa">
-<div class="wrap">
-<div>
-  <div class="eyebrow">GARIS WAKTU</div>
-  <h2>Peristiwa Penting dalam Sejarah</h2>
-  <p>Linimasa ringkas ini menjadi pintu masuk untuk memahami hubungan antarperistiwa. Setiap tanggal dan periodisasi perlu dibaca bersama konteks serta sumber sejarahnya.</p>
-  <div class="quote">“Bangsa yang besar adalah bangsa yang menghargai sejarahnya.”</div>
-</div>
-
-<div class="timeline">
-  <div class="event"><b>Abad ke-4 Masehi</b><p>Bukti tertulis kerajaan awal, antara lain prasasti Yupa dari Kutai.</p></div>
-  <div class="event"><b>Abad ke-7 Masehi</b><p>Sriwijaya berkembang sebagai kekuatan maritim dan pusat pembelajaran Buddha.</p></div>
-  <div class="event"><b>1293</b><p>Majapahit berdiri dan kemudian berkembang menjadi salah satu kerajaan besar Nusantara.</p></div>
-  <div class="event"><b>1602</b><p>VOC didirikan; pengaruh dagang dan politik Belanda semakin meluas di Nusantara.</p></div>
-  <div class="event"><b>20 Mei 1908</b><p>Budi Utomo berdiri dan dikenang sebagai salah satu penanda Kebangkitan Nasional.</p></div>
-  <div class="event"><b>28 Oktober 1928</b><p>Kongres Pemuda II melahirkan ikrar Sumpah Pemuda.</p></div>
-  <div class="event"><b>17 Agustus 1945</b><p>Soekarno dan Mohammad Hatta memproklamasikan kemerdekaan Indonesia.</p></div>
-  <div class="event"><b>27 Desember 1949</b><p>Penyerahan kedaulatan dalam hasil Konferensi Meja Bundar.</p></div>
-  <div class="event"><b>1998</b><p>Gerakan Reformasi mengakhiri pemerintahan Orde Baru dan membuka era perubahan politik.</p></div>
-</div>
-</div>
-</section>
-
-<section class="wrap" id="sumber">
-<div class="section-head">
-  <div>
-    <h2>Referensi dan Sumber Belajar</h2>
-    <p>Gunakan sumber tepercaya, bandingkan kesaksian dan arsip, serta perhatikan konteks ketika mempelajari sejarah.</p>
-  </div>
-</div>
-
-<div class="sources">
-  <div class="source">
-    <a href="https://sejarah-nusantara.anri.go.id/id/introduction/" target="_blank" rel="noopener">Arsip Nasional Republik Indonesia (ANRI)</a>
-    <small>Pengantar Sejarah Nusantara dan sumber arsip kolonial.</small>
-  </div>
-  <div class="source">
-    <a href="https://repositori.kemendikdasmen.go.id/12972/" target="_blank" rel="noopener">Repositori Kemendikdasmen</a>
-    <small>Buku tentang pergerakan nasional Indonesia hingga pengakuan kedaulatan.</small>
-  </div>
-  <div class="source">
-    <a href="https://kurikulum.kemdikbud.go.id/file/cp/dasmen/20.%20CP%20Sejarah.pdf" target="_blank" rel="noopener">Capaian Pembelajaran Sejarah</a>
-    <small>Ruang lingkup pembelajaran sejarah Indonesia untuk SMA/MA.</small>
-  </div>
-  <div class="source">
-    <a href="https://repositori.kemendikdasmen.go.id/21717/1/X_Sejarah_KD-3.8_Final.pdf" target="_blank" rel="noopener">Modul Sejarah Kelas X</a>
-    <small>Bahan belajar mengenai historiografi dan penulisan sejarah.</small>
-  </div>
-</div>
-
-<p class="notice">
-  Catatan: Website ini merupakan proyek edukasi independen, bukan situs resmi instansi pemerintah. Materi merupakan ringkasan pengantar dan perlu terus dikembangkan serta dilengkapi sumber sejarah.
-</p>
-</section>
-
-</main>
-
-<footer>
-  <strong>HISTORIA INDONESIA</strong><br>
-  Portal Edukasi Sejarah Indonesia • Belajar dari masa lalu untuk masa depan.
-</footer>
-
-<script>
 const search = document.getElementById('search');
 const cards = [...document.querySelectorAll('#cards .card')];
 const empty = document.getElementById('empty');
@@ -695,207 +14,504 @@ const mainSections = [
   document.getElementById('sumber')
 ];
 
+// SUMBER RUJUKAN
+// Tautan dipilih dari repositori pendidikan dan arsip resmi.
+const references = {
+  curriculum: {
+    title: "Capaian dan Muatan Pembelajaran Sejarah",
+    author: "Kementerian Pendidikan Dasar dan Menengah",
+    url: "https://pusmendik.kemdikbud.go.id/tka/tka/view/mata-pelajaran-pilihan/sma/sejarah"
+  },
+  archive: {
+    title: "Sejarah Arsip Nasional Republik Indonesia",
+    author: "Arsip Nasional Republik Indonesia",
+    url: "https://anri.go.id/profil/sejarah"
+  },
+  voc: {
+    title: "Arsip VOC dan Sejarah Nusantara",
+    author: "Arsip Nasional Republik Indonesia",
+    url: "https://sejarah-nusantara.anri.go.id/id/archive/"
+  },
+  classX: {
+    title: "Buku Panduan Guru Sejarah Kelas X",
+    author: "Pusat Perbukuan Kemendikdasmen",
+    url: "https://repositori.kemendikdasmen.go.id/36397/"
+  },
+  resistance: {
+    title: "Modul Perlawanan Bangsa Indonesia terhadap Kolonialisme",
+    author: "Anik Sulistiyowati, 2020",
+    url: "https://repositori.kemendikdasmen.go.id/20212/"
+  },
+  proklamasi: {
+    title: "Modul Proklamasi Kemerdekaan Indonesia",
+    author: "Ersontowi, 2020",
+    url: "https://repositori.kemendikdasmen.go.id/20226"
+  },
+  orde: {
+    title: "Modul Sejarah Indonesia: Masa Orde Baru",
+    author: "Nansy Rahman, 2020",
+    url: "https://repositori.kemendikdasmen.go.id/21937/"
+  },
+  tokoh: {
+    title: "Modul Peran Tokoh di Sekitar Proklamasi",
+    author: "Sumardiansyah Perdana Kusuma",
+    url: "https://repositori.kemendikdasmen.go.id/20590/"
+  }
+};
+
+// MATERI 11 PERIODE SEJARAH
 const materials = [
 {
- title:"Awal Kehidupan Nusantara",
- intro:"Masa praaksara adalah masa ketika manusia belum mengenal tulisan. Kehidupan manusia pada masa ini diketahui melalui fosil, artefak, dan peninggalan arkeologis.",
- sections:[
-  ["Pengertian Masa Praaksara","Istilah praaksara berarti masa sebelum manusia mengenal tulisan. Akhir masa praaksara di setiap wilayah berbeda-beda, bergantung pada kapan masyarakat mulai meninggalkan bukti tertulis."],
-  ["Kehidupan Berburu dan Meramu","Pada tahap awal, manusia memenuhi kebutuhan dengan berburu hewan dan mengumpulkan tumbuhan. Mereka menggunakan alat sederhana dari batu, tulang, dan kayu."],
-  ["Masa Bercocok Tanam","Manusia mulai mengenal kegiatan menghasilkan makanan melalui bercocok tanam dan beternak. Kehidupan menetap berkembang dan permukiman menjadi lebih teratur."],
-  ["Tradisi Megalitik","Tradisi megalitik ditandai dengan bangunan batu besar, seperti menhir, dolmen, sarkofagus, dan punden berundak."],
-  ["Peninggalan Penting","Fosil manusia purba, alat batu, alat tulang, lukisan gua, dan bangunan megalitik menjadi sumber penting untuk mempelajari kehidupan masa praaksara."]
- ]
+  title: "Awal Kehidupan Nusantara",
+  period: "Masa Praaksara",
+  intro: "Masa praaksara adalah masa sebelum masyarakat mengenal sistem tulisan. Kehidupan manusia pada masa ini diketahui melalui penelitian fosil, artefak, lapisan tanah, lukisan gua, dan peninggalan arkeologis lainnya.",
+  background: "Kehidupan manusia purba di Nusantara berlangsung dalam rentang waktu yang sangat panjang. Perubahan iklim, lingkungan, perkembangan teknologi, dan perpindahan kelompok manusia ikut memengaruhi cara hidup masyarakat.",
+  sections: [
+    ["Pengertian Masa Praaksara", "Praaksara berarti masa sebelum adanya tulisan. Istilah ini lebih tepat daripada prasejarah karena masyarakat yang belum mengenal tulisan tetap memiliki sejarah dan kehidupan sosial."],
+    ["Manusia Purba di Nusantara", "Wilayah Indonesia menyimpan berbagai temuan fosil manusia purba. Salah satu kawasan penelitian penting adalah Sangiran di Jawa Tengah. Temuan fosil membantu peneliti memahami perkembangan manusia dan lingkungan pada masa lampau."],
+    ["Masa Berburu dan Meramu", "Manusia memenuhi kebutuhan dengan berburu hewan dan mengumpulkan tumbuhan. Mereka memanfaatkan alat dari batu dan tulang serta menyesuaikan kehidupan dengan kondisi alam."],
+    ["Masa Bercocok Tanam", "Manusia mulai menghasilkan makanan melalui kegiatan pertanian dan peternakan. Kehidupan menetap berkembang, permukiman menjadi lebih teratur, dan pembagian pekerjaan mulai terlihat."],
+    ["Tradisi Megalitik", "Tradisi megalitik menggunakan batu-batu besar untuk keperluan sosial dan kepercayaan. Peninggalannya meliputi menhir, dolmen, sarkofagus, dan punden berundak."]
+  ],
+  chronology: [
+    "Paleolitikum: penggunaan alat batu sederhana dan kehidupan berburu-meramu.",
+    "Mesolitikum: perkembangan alat dan pola kehidupan yang menyesuaikan lingkungan.",
+    "Neolitikum: perkembangan bercocok tanam dan kehidupan menetap.",
+    "Masa perundagian: berkembangnya keterampilan mengolah logam."
+  ],
+  figures: ["Homo erectus: kelompok manusia purba yang fosilnya ditemukan di Jawa.", "Eugène Dubois: peneliti yang menemukan fosil penting di Trinil."],
+  evidence: ["Fosil manusia purba di Sangiran dan Trinil.", "Alat batu dan alat tulang.", "Lukisan gua dan peninggalan megalitik."],
+  impact: "Penelitian masa praaksara membantu kita memahami asal-usul kehidupan manusia, perkembangan teknologi, adaptasi lingkungan, serta terbentuknya kebudayaan awal di Nusantara.",
+  sources: ["classX", "curriculum"],
+  note: "Fosil dan artefak harus diteliti konteks penemuannya. Satu temuan saja tidak selalu cukup untuk menyimpulkan seluruh kehidupan masyarakat pada suatu masa."
 },
 {
- title:"Kerajaan Hindu-Buddha",
- intro:"Pengaruh Hindu-Buddha membentuk perkembangan politik, keagamaan, sastra, seni, dan arsitektur di berbagai wilayah Nusantara.",
- sections:[
-  ["Masuknya Pengaruh Hindu-Buddha","Hubungan perdagangan dan pelayaran dengan kawasan Asia menjadi salah satu jalur pertukaran budaya. Masyarakat Nusantara kemudian mengolah pengaruh tersebut sesuai keadaan lokal."],
-  ["Kerajaan Kutai dan Tarumanegara","Kutai dikenal melalui prasasti Yupa di Kalimantan Timur. Tarumanegara berkembang di wilayah Jawa Barat dan meninggalkan sejumlah prasasti, termasuk prasasti Ciaruteun."],
-  ["Sriwijaya","Sriwijaya berkembang sebagai kekuatan maritim penting di Sumatra dan memiliki hubungan perdagangan serta keagamaan dengan berbagai wilayah Asia."],
-  ["Mataram Kuno dan Kerajaan di Jawa","Mataram Kuno meninggalkan warisan berupa kompleks candi, termasuk Borobudur dan Prambanan. Setelahnya berkembang kerajaan seperti Kediri dan Singhasari."],
-  ["Majapahit","Majapahit berdiri pada akhir abad ke-13 dan mencapai masa penting pada abad ke-14. Tokoh yang dikenal dalam perkembangannya antara lain Hayam Wuruk dan Gajah Mada."],
-  ["Warisan Sejarah","Prasasti, candi, arca, karya sastra, dan tradisi merupakan sumber untuk memahami perkembangan kerajaan Hindu-Buddha."]
- ]
+  title: "Kerajaan Hindu-Buddha",
+  period: "Abad ke-4 hingga sekitar abad ke-15",
+  intro: "Perkembangan kerajaan bercorak Hindu-Buddha merupakan bagian penting dari sejarah Nusantara. Hubungan perdagangan, pelayaran, keagamaan, dan diplomasi membawa pertukaran budaya dengan berbagai kawasan Asia.",
+  background: "Nusantara berada di jalur perdagangan maritim yang menghubungkan India, Tiongkok, dan kawasan Asia Tenggara. Masyarakat setempat tidak hanya menerima pengaruh luar, tetapi juga mengolahnya sesuai tradisi dan kebutuhan lokal.",
+  sections: [
+    ["Proses Masuknya Pengaruh Hindu-Buddha", "Pengaruh Hindu-Buddha berkembang melalui hubungan antarmasyarakat, perdagangan, keagamaan, dan kebudayaan. Prosesnya berlangsung bertahap dan berbeda di setiap wilayah."],
+    ["Kerajaan Kutai", "Kutai di Kalimantan Timur dikenal melalui prasasti Yupa. Prasasti tersebut menggunakan bahasa Sanskerta dan aksara Pallawa serta memberikan informasi tentang penguasa dan kegiatan keagamaan."],
+    ["Tarumanegara", "Tarumanegara berkembang di wilayah Jawa Barat. Prasasti Ciaruteun dan beberapa prasasti lainnya menjadi bukti keberadaan kerajaan tersebut."],
+    ["Sriwijaya", "Sriwijaya berkembang sebagai kekuatan maritim di Sumatra. Letaknya mendukung hubungan perdagangan dan pelayaran di kawasan Selat Malaka serta jaringan pembelajaran Buddha."],
+    ["Mataram Kuno", "Mataram Kuno meninggalkan berbagai peninggalan arsitektur dan keagamaan, termasuk kompleks Candi Borobudur dan Prambanan."],
+    ["Kediri, Singhasari, dan Majapahit", "Kerajaan-kerajaan di Jawa Timur menunjukkan perkembangan politik, sastra, perdagangan, dan kebudayaan. Majapahit mencapai masa penting pada pemerintahan Hayam Wuruk."]
+  ],
+  chronology: [
+    "Sekitar abad ke-4: bukti tertulis awal dari Kutai.",
+    "Sekitar abad ke-5: perkembangan Tarumanegara.",
+    "Abad ke-7: Sriwijaya berkembang sebagai kekuatan maritim.",
+    "Abad ke-8 hingga ke-10: perkembangan Mataram Kuno.",
+    "1293: berdirinya Majapahit."
+  ],
+  figures: ["Mulawarman: raja Kutai yang disebut dalam prasasti Yupa.", "Purnawarman: raja Tarumanegara.", "Balaputradewa: tokoh yang berkaitan dengan perkembangan Sriwijaya.", "Hayam Wuruk: raja Majapahit.", "Gajah Mada: mahapatih Majapahit."],
+  evidence: ["Prasasti Yupa.", "Prasasti Ciaruteun.", "Prasasti Kedukan Bukit.", "Candi Borobudur dan Prambanan.", "Kitab Nagarakretagama dan Pararaton."],
+  impact: "Warisan periode ini terlihat dalam arsitektur, seni, bahasa, sastra, sistem pemerintahan, dan tradisi budaya masyarakat Indonesia.",
+  sources: ["classX", "curriculum"],
+  note: "Tanggal berdiri dan batas kekuasaan kerajaan tertentu masih menjadi bahan kajian para ahli. Prasasti dan naskah perlu dibaca dengan memperhatikan konteks zamannya."
 },
 {
- title:"Kesultanan Islam",
- intro:"Perkembangan Islam di Nusantara berkaitan erat dengan perdagangan, pelayaran, pendidikan, dakwah, dan hubungan antarmasyarakat.",
- sections:[
-  ["Jalur Penyebaran Islam","Islam berkembang melalui jaringan perdagangan maritim, hubungan keluarga, pendidikan agama, dakwah, dan interaksi budaya."],
-  ["Samudra Pasai dan Aceh","Samudra Pasai menjadi salah satu kesultanan Islam awal yang penting di kawasan Sumatra. Kesultanan Aceh kemudian berkembang sebagai kekuatan politik dan perdagangan."],
-  ["Kesultanan di Jawa","Demak, Banten, dan Mataram Islam memiliki peran dalam perkembangan politik, perdagangan, dan kebudayaan Islam di Jawa."],
-  ["Kesultanan di Indonesia Timur","Gowa-Tallo, Ternate, dan Tidore berkembang dalam jaringan perdagangan rempah-rempah dan hubungan maritim."],
-  ["Warisan Islam Nusantara","Warisan sejarahnya mencakup masjid, pesantren, manuskrip, tradisi keagamaan, seni, dan sastra."]
- ]
+  title: "Kesultanan Islam",
+  period: "Sekitar abad ke-13 dan seterusnya",
+  intro: "Perkembangan Islam di Nusantara berlangsung melalui hubungan perdagangan, pelayaran, pendidikan, dakwah, perkawinan, dan interaksi budaya. Proses ini tidak terjadi serentak di seluruh wilayah.",
+  background: "Jaringan perdagangan Samudra Hindia dan Asia Tenggara mempertemukan masyarakat Nusantara dengan pedagang serta ulama dari berbagai kawasan. Kota-kota pelabuhan kemudian berkembang menjadi pusat kegiatan ekonomi dan penyebaran agama.",
+  sections: [
+    ["Jalur Penyebaran Islam", "Islam berkembang melalui hubungan dagang, pendidikan agama, perkawinan, dakwah, dan hubungan antarkerajaan. Setiap wilayah memiliki proses islamisasi yang berbeda."],
+    ["Samudra Pasai", "Samudra Pasai di Sumatra bagian utara dikenal sebagai salah satu kerajaan Islam awal di Nusantara. Letaknya mendukung perdagangan maritim dan hubungan dengan kawasan lain."],
+    ["Kesultanan Aceh", "Aceh berkembang sebagai kekuatan politik dan perdagangan di Sumatra. Kesultanan ini memiliki hubungan dengan jaringan perdagangan internasional."],
+    ["Kesultanan Demak dan Banten", "Di Jawa, Demak dan Banten berperan dalam perkembangan politik, perdagangan, serta penyebaran Islam. Kota-kota pelabuhan menjadi pusat aktivitas masyarakat."],
+    ["Gowa-Tallo, Ternate, dan Tidore", "Di Indonesia timur, kesultanan-kesultanan ini berkembang dalam jaringan perdagangan rempah-rempah dan hubungan maritim."],
+    ["Warisan Kebudayaan Islam", "Warisan periode ini dapat ditemukan dalam masjid, pesantren, manuskrip, kaligrafi, sastra, tradisi keagamaan, dan perkembangan pendidikan."]
+  ],
+  chronology: [
+    "Sekitar abad ke-13: perkembangan Samudra Pasai.",
+    "Abad ke-15 hingga ke-16: perkembangan pusat-pusat Islam di pesisir Jawa.",
+    "Abad ke-16: perkembangan Aceh dan kesultanan di kawasan perdagangan rempah.",
+    "Abad ke-17: berkembangnya berbagai pusat politik dan keagamaan Islam."
+  ],
+  figures: ["Sultan Malik al-Saleh: tokoh yang berkaitan dengan Samudra Pasai.", "Sultan Iskandar Muda: penguasa penting Kesultanan Aceh.", "Sultan Agung: raja Mataram Islam.", "Sultan Hasanuddin: penguasa Gowa yang dikenal dalam sejarah perlawanan terhadap VOC."],
+  evidence: ["Batu nisan dan makam kuno.", "Naskah dan manuskrip keagamaan.", "Masjid kuno.", "Catatan perjalanan dan perdagangan.", "Tradisi lisan yang diteliti dengan metode sejarah."],
+  impact: "Periode kesultanan Islam berpengaruh terhadap perkembangan pendidikan, hukum, perdagangan, sastra, arsitektur, dan kehidupan sosial masyarakat Nusantara.",
+  sources: ["classX", "curriculum"],
+  note: "Asal-usul dan jalur awal penyebaran Islam masih memiliki beberapa penafsiran akademis. Hindari menyederhanakan proses panjang ini menjadi satu jalur atau satu tokoh saja."
 },
 {
- title:"Kolonialisme dan Perlawanan",
- intro:"Kedatangan bangsa Eropa membawa perubahan besar dalam perdagangan, pemerintahan, dan kehidupan masyarakat Nusantara.",
- sections:[
-  ["Kedatangan Bangsa Eropa","Bangsa Portugis, Spanyol, Belanda, dan Inggris datang ke berbagai wilayah Nusantara dalam persaingan perdagangan dan penguasaan jalur rempah."],
-  ["VOC","VOC didirikan pada 1602 sebagai perusahaan dagang Belanda. Dalam perkembangannya, VOC memiliki kekuasaan politik dan militer di sejumlah wilayah."],
-  ["Pemerintahan Kolonial","Kebijakan kolonial memengaruhi pertanian, perdagangan, pajak, dan kehidupan sosial masyarakat. Salah satu kebijakan yang dikenal adalah sistem tanam paksa pada abad ke-19."],
-  ["Perlawanan di Berbagai Daerah","Perlawanan terhadap kekuasaan kolonial terjadi di banyak wilayah, antara lain Perang Diponegoro, Perang Padri, Perang Aceh, dan perlawanan rakyat di Maluku."],
-  ["Dampak Kolonialisme","Kolonialisme menimbulkan perubahan ekonomi dan sosial, sekaligus mendorong munculnya berbagai bentuk perlawanan dan kesadaran kebangsaan."]
- ]
+  title: "Kolonialisme dan Perlawanan",
+  period: "Abad ke-16 hingga 1942",
+  intro: "Kolonialisme merupakan penguasaan suatu wilayah oleh kekuatan luar untuk memperoleh keuntungan ekonomi dan politik. Di Nusantara, proses kolonialisme berkaitan erat dengan perdagangan rempah-rempah, persaingan bangsa Eropa, dan perubahan kekuasaan.",
+  background: "Rempah-rempah dari Nusantara memiliki nilai tinggi dalam perdagangan internasional. Portugis, Spanyol, Belanda, dan Inggris berusaha menguasai jalur perdagangan serta pusat-pusat produksi.",
+  sections: [
+    ["Kedatangan Bangsa Eropa", "Portugis tiba di kawasan Malaka pada 1511. Persaingan perdagangan kemudian meluas ke berbagai wilayah Nusantara yang memiliki komoditas penting."],
+    ["Pembentukan VOC", "VOC didirikan pada 1602 sebagai perusahaan dagang Belanda. Perusahaan ini memiliki hak istimewa yang memungkinkannya melakukan kegiatan perdagangan sekaligus menjalankan kekuasaan politik dan militer."],
+    ["Perluasan Kekuasaan Kolonial", "Pengaruh kolonial berkembang melalui perjanjian, monopoli perdagangan, peperangan, dan campur tangan terhadap pemerintahan lokal."],
+    ["Sistem Tanam Paksa", "Cultuurstelsel diterapkan sejak 1830 pada masa Gubernur Jenderal Johannes van den Bosch. Kebijakan ini mewajibkan sebagian masyarakat menyediakan hasil tanaman tertentu untuk kepentingan pemerintah kolonial."],
+    ["Perlawanan di Berbagai Daerah", "Perlawanan terjadi di berbagai wilayah, seperti Perang Diponegoro, Perang Padri, Perang Aceh, dan perlawanan rakyat Maluku."],
+    ["Perubahan Sosial dan Ekonomi", "Pemerintahan kolonial mengubah pola produksi, perdagangan, pendidikan, administrasi, dan hubungan sosial masyarakat. Dampaknya berbeda-beda di setiap wilayah."]
+  ],
+  chronology: [
+    "1511: Portugis menguasai Malaka.",
+    "1602: VOC didirikan.",
+    "1830: penerapan sistem tanam paksa.",
+    "1825–1830: Perang Diponegoro.",
+    "1873–1904: periode utama Perang Aceh, dengan konflik berlanjut setelahnya.",
+    "1942: kekuasaan Hindia Belanda berakhir setelah pendudukan Jepang."
+  ],
+  figures: ["Diponegoro: tokoh utama Perang Jawa.", "Tuanku Imam Bonjol: tokoh Perang Padri.", "Pattimura: tokoh perlawanan di Maluku.", "Cut Nyak Dhien: tokoh perjuangan dalam Perang Aceh.", "Sultan Hasanuddin: tokoh perlawanan Gowa terhadap VOC."],
+  evidence: ["Arsip VOC dan Hindia Belanda.", "Perjanjian dan dokumen pemerintahan kolonial.", "Surat dan catatan tokoh perlawanan.", "Bangunan dan peninggalan masa kolonial."],
+  impact: "Kolonialisme membawa eksploitasi ekonomi, perubahan struktur sosial, dan ketimpangan. Pada saat yang sama, pengalaman menghadapi kekuasaan kolonial ikut membentuk berbagai gerakan perlawanan dan kesadaran kebangsaan.",
+  sources: ["voc", "archive", "resistance"],
+  note: "Arsip kolonial sering dibuat dari sudut pandang pemerintah kolonial. Peneliti perlu membandingkannya dengan sumber lokal dan kesaksian masyarakat."
 },
 {
- title:"Pergerakan Nasional",
- intro:"Pergerakan nasional merupakan perkembangan organisasi, gagasan, dan tindakan bersama yang memperjuangkan kemajuan serta kemerdekaan Indonesia.",
- sections:[
-  ["Latar Belakang","Pendidikan modern, perkembangan pers, perubahan sosial, dan munculnya kaum terpelajar ikut mendorong tumbuhnya kesadaran kebangsaan."],
-  ["Budi Utomo","Budi Utomo berdiri pada 20 Mei 1908 dan sering diperingati sebagai salah satu tonggak Kebangkitan Nasional."],
-  ["Organisasi Pergerakan","Sarekat Islam, Indische Partij, Perhimpunan Indonesia, dan organisasi lainnya mengembangkan gagasan serta strategi perjuangan yang beragam."],
-  ["Sumpah Pemuda 1928","Kongres Pemuda II pada 28 Oktober 1928 menghasilkan ikrar satu tanah air, satu bangsa, dan satu bahasa persatuan: Indonesia."],
-  ["Makna Pergerakan Nasional","Pergerakan nasional memperkuat gagasan persatuan lintas daerah dan menjadi bagian penting dari jalan menuju kemerdekaan."]
- ]
+  title: "Pergerakan Nasional",
+  period: "1908–1942",
+  intro: "Pergerakan nasional adalah proses tumbuhnya kesadaran kebangsaan dan perjuangan terorganisasi untuk mencapai kemajuan serta kemerdekaan Indonesia.",
+  background: "Pendidikan modern, perkembangan pers, perubahan sosial, dan hubungan internasional mendorong munculnya kelompok terpelajar yang mulai mengembangkan gagasan tentang persatuan dan kemerdekaan.",
+  sections: [
+    ["Latar Belakang Kebangkitan Nasional", "Politik Etis, pendidikan, perkembangan media cetak, serta pengalaman menghadapi kolonialisme menjadi bagian dari latar belakang tumbuhnya pergerakan nasional."],
+    ["Budi Utomo", "Budi Utomo berdiri pada 20 Mei 1908. Organisasi ini sering diperingati sebagai salah satu tonggak Kebangkitan Nasional, meskipun ruang gerak awalnya masih terbatas."],
+    ["Sarekat Islam dan Organisasi Lain", "Sarekat Islam berkembang sebagai organisasi dengan basis sosial yang luas. Indische Partij dan organisasi lain turut memperkaya gagasan politik kebangsaan."],
+    ["Perhimpunan Indonesia", "Organisasi mahasiswa Indonesia di Belanda mengembangkan gagasan tentang persatuan dan kemerdekaan. Perkembangan ini menunjukkan hubungan gerakan nasional dengan dunia internasional."],
+    ["Sumpah Pemuda 1928", "Kongres Pemuda II pada 28 Oktober 1928 menghasilkan ikrar satu tanah air, satu bangsa, dan satu bahasa persatuan: Indonesia."],
+    ["Pers dan Pendidikan", "Surat kabar, sekolah, diskusi, dan organisasi menjadi sarana penyebaran gagasan nasionalisme serta pembentukan kesadaran bersama."]
+  ],
+  chronology: [
+    "1908: berdirinya Budi Utomo.",
+    "1912: perkembangan Sarekat Islam dan Indische Partij.",
+    "1927: berdirinya Partai Nasional Indonesia.",
+    "28 Oktober 1928: Sumpah Pemuda.",
+    "1930-an: penguatan organisasi dan strategi perjuangan nasional."
+  ],
+  figures: ["Dr. Wahidin Sudirohusodo: tokoh yang mendorong pendidikan.", "Dr. Soetomo: tokoh pendiri Budi Utomo.", "H.O.S. Tjokroaminoto: tokoh Sarekat Islam.", "Ki Hajar Dewantara: tokoh pendidikan dan pergerakan.", "Soekarno: tokoh pergerakan nasional dan kemudian proklamator."],
+  evidence: ["Dokumen organisasi pergerakan.", "Surat kabar dan majalah sezaman.", "Naskah Sumpah Pemuda.", "Foto dan catatan kongres."],
+  impact: "Pergerakan nasional memperkuat identitas kebangsaan dan gagasan bahwa masyarakat dari berbagai daerah dapat bersatu dalam satu perjuangan politik.",
+  sources: ["curriculum", "classX"],
+  note: "Pergerakan nasional tidak dilakukan oleh satu organisasi atau satu tokoh saja. Perannya melibatkan banyak kelompok, daerah, dan strategi."
 },
 {
- title:"Pendudukan Jepang",
- intro:"Pendudukan Jepang di Indonesia berlangsung pada 1942 hingga 1945 dan membawa perubahan besar dalam kehidupan masyarakat serta pemerintahan.",
- sections:[
-  ["Awal Pendudukan","Jepang menguasai Hindia Belanda pada 1942 dalam rangkaian Perang Pasifik. Pemerintahan kolonial Belanda berakhir setelah kekalahannya."],
-  ["Pemerintahan Militer","Jepang membagi wilayah Indonesia ke dalam beberapa daerah pemerintahan militer. Kebijakan dan pengawasan dilakukan untuk mendukung kepentingan perang."],
-  ["Kehidupan Masyarakat","Masyarakat mengalami pengerahan tenaga romusha, kekurangan bahan kebutuhan, pembatasan informasi, dan berbagai tekanan."],
-  ["Organisasi Bentukan Jepang","Organisasi seperti Putera, Jawa Hokokai, PETA, dan Heiho memiliki fungsi berbeda dalam kebijakan pendudukan Jepang."],
-  ["Persiapan Kemerdekaan","BPUPKI dan PPKI menjadi bagian penting dalam pembahasan dasar negara serta persiapan pembentukan negara Indonesia."]
- ]
+  title: "Pendudukan Jepang",
+  period: "1942–1945",
+  intro: "Pendudukan Jepang di Indonesia berlangsung pada 1942 hingga 1945 selama Perang Dunia II. Masa ini ditandai pemerintahan militer, mobilisasi masyarakat, eksploitasi sumber daya, dan perubahan politik.",
+  background: "Jepang memperluas kekuasaan di Asia Pasifik dalam Perang Dunia II. Setelah kekalahan Belanda, wilayah Hindia Belanda berada di bawah pemerintahan militer Jepang.",
+  sections: [
+    ["Awal Pendudukan Jepang", "Jepang menguasai wilayah Hindia Belanda pada 1942. Kekuasaan kolonial Belanda berakhir setelah pasukannya menyerah kepada Jepang."],
+    ["Pemerintahan Militer", "Wilayah Indonesia dibagi dalam beberapa daerah pemerintahan militer. Kebijakan pemerintah diarahkan untuk mendukung kepentingan perang Jepang."],
+    ["Romusha dan Kehidupan Rakyat", "Pengerahan tenaga kerja paksa atau romusha menyebabkan penderitaan besar. Masyarakat juga mengalami kekurangan bahan pangan, pengawasan ketat, dan tekanan ekonomi."],
+    ["Organisasi Bentukan Jepang", "Putera, Jawa Hokokai, PETA, dan Heiho memiliki fungsi yang berbeda. Sebagian organisasi dimanfaatkan Jepang untuk kepentingan perang, tetapi pengalaman berorganisasi juga memberi pengalaman bagi sejumlah tokoh Indonesia."],
+    ["Perlawanan terhadap Jepang", "Perlawanan muncul di berbagai daerah. Salah satu contohnya adalah perlawanan PETA di Blitar yang dipimpin Supriyadi pada 1945."],
+    ["Persiapan Kemerdekaan", "BPUPKI dan PPKI menjadi wadah pembahasan dasar negara dan persiapan pembentukan negara Indonesia."]
+  ],
+  chronology: [
+    "1942: Jepang menguasai Hindia Belanda.",
+    "1943: pembentukan berbagai organisasi mobilisasi masyarakat.",
+    "1945: pembentukan BPUPKI dan PPKI.",
+    "Agustus 1945: Jepang menyerah kepada Sekutu."
+  ],
+  figures: ["Supriyadi: tokoh perlawanan PETA di Blitar.", "Soekarno dan Mohammad Hatta: tokoh yang terlibat dalam proses persiapan kemerdekaan.", "Radjiman Wedyodiningrat: ketua BPUPKI."],
+  evidence: ["Dokumen pemerintahan pendudukan.", "Catatan dan kesaksian penyintas romusha.", "Dokumen BPUPKI dan PPKI.", "Foto serta arsip masa pendudukan."],
+  impact: "Pendudukan Jepang menimbulkan penderitaan besar, tetapi juga membawa perubahan dalam struktur pemerintahan dan organisasi yang berpengaruh terhadap proses menuju kemerdekaan.",
+  sources: ["curriculum", "proklamasi"],
+  note: "Perlu dibedakan antara propaganda Jepang, kebijakan pemerintah pendudukan, dan pengalaman masyarakat Indonesia yang beragam."
 },
 {
- title:"Proklamasi Kemerdekaan",
- intro:"Proklamasi 17 Agustus 1945 menandai pernyataan kemerdekaan Indonesia setelah masa panjang penjajahan dan perjuangan.",
- sections:[
-  ["Kekalahan Jepang","Pada Agustus 1945, Jepang menyerah kepada Sekutu. Keadaan tersebut membuka kesempatan bagi bangsa Indonesia untuk segera menyatakan kemerdekaan."],
-  ["Peristiwa Rengasdengklok","Golongan muda mendesak agar proklamasi segera dilaksanakan. Soekarno dan Mohammad Hatta dibawa ke Rengasdengklok pada 16 Agustus 1945."],
-  ["Perumusan Teks Proklamasi","Teks proklamasi dirumuskan di rumah Laksamana Tadashi Maeda oleh Soekarno, Mohammad Hatta, dan Ahmad Soebardjo."],
-  ["Pembacaan Proklamasi","Pada 17 Agustus 1945, Soekarno didampingi Mohammad Hatta membacakan Proklamasi Kemerdekaan di Jalan Pegangsaan Timur 56, Jakarta."],
-  ["Makna Proklamasi","Proklamasi menjadi pernyataan kemerdekaan dan dasar bagi pembentukan pemerintahan serta lembaga negara Indonesia."]
- ]
+  title: "Proklamasi Kemerdekaan",
+  period: "17 Agustus 1945",
+  intro: "Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 merupakan pernyataan kepada bangsa Indonesia dan dunia bahwa Indonesia berdiri sebagai negara merdeka.",
+  background: "Kekalahan Jepang dalam Perang Dunia II pada Agustus 1945 menciptakan situasi politik yang membuka kesempatan bagi bangsa Indonesia untuk segera menyatakan kemerdekaan.",
+  sections: [
+    ["Kekalahan Jepang", "Setelah bom atom dijatuhkan di Hiroshima dan Nagasaki, Jepang menyatakan menyerah kepada Sekutu pada 15 Agustus 1945 menurut waktu Jepang. Berita kekalahan ini menjadi bagian penting dari situasi menjelang proklamasi."],
+    ["Peristiwa Rengasdengklok", "Pada 16 Agustus 1945, sejumlah pemuda membawa Soekarno dan Mohammad Hatta ke Rengasdengklok. Tujuannya adalah mendesak agar proklamasi segera dilaksanakan tanpa menunggu keputusan Jepang."],
+    ["Perumusan Teks Proklamasi", "Teks proklamasi dirumuskan di rumah Laksamana Tadashi Maeda di Jakarta oleh Soekarno, Mohammad Hatta, dan Ahmad Soebardjo. Naskah kemudian diketik oleh Sayuti Melik."],
+    ["Pembacaan Proklamasi", "Pada 17 Agustus 1945, Soekarno didampingi Mohammad Hatta membacakan proklamasi di Jalan Pegangsaan Timur 56, Jakarta."],
+    ["Pembentukan Pemerintahan Awal", "PPKI bersidang pada 18 Agustus 1945 dan menetapkan UUD 1945 serta memilih presiden dan wakil presiden. Langkah berikutnya membentuk perangkat pemerintahan."],
+    ["Penyebaran Berita Kemerdekaan", "Berita proklamasi disebarkan melalui radio, surat kabar, utusan, dan berbagai jaringan komunikasi ke daerah-daerah."]
+  ],
+  chronology: [
+    "15 Agustus 1945: Jepang menyatakan menyerah kepada Sekutu.",
+    "16 Agustus 1945: peristiwa Rengasdengklok.",
+    "Malam 16 Agustus: perumusan teks proklamasi.",
+    "17 Agustus 1945: pembacaan Proklamasi Kemerdekaan.",
+    "18 Agustus 1945: sidang PPKI menetapkan UUD 1945 dan memilih presiden serta wakil presiden."
+  ],
+  figures: ["Soekarno: pembaca teks proklamasi.", "Mohammad Hatta: mendampingi pembacaan proklamasi.", "Ahmad Soebardjo: terlibat dalam perumusan teks.", "Sayuti Melik: mengetik naskah proklamasi.", "Sukarni: tokoh golongan muda."],
+  evidence: ["Naskah asli tulisan tangan proklamasi.", "Naskah ketikan proklamasi.", "Foto dokumentasi 17 Agustus 1945.", "Dokumen sidang PPKI."],
+  impact: "Proklamasi menjadi titik awal pembentukan negara Indonesia merdeka dan menjadi dasar bagi perjuangan mempertahankan kedaulatan.",
+  sources: ["proklamasi", "tokoh", "curriculum"],
+  note: "Peristiwa proklamasi memiliki banyak pelaku. Penjelasan sejarah sebaiknya tidak hanya berpusat pada dua tokoh proklamator."
 },
 {
- title:"Mempertahankan Kemerdekaan",
- intro:"Setelah proklamasi, Indonesia menghadapi usaha Belanda untuk kembali berkuasa. Perjuangan dilakukan melalui perlawanan bersenjata dan diplomasi.",
- sections:[
-  ["Kedatangan Sekutu dan Belanda","Pasukan Sekutu datang setelah Jepang menyerah. Kedatangan NICA bersama Sekutu memicu ketegangan dan konflik di sejumlah wilayah."],
-  ["Pertempuran Surabaya","Pertempuran besar terjadi di Surabaya pada November 1945 dan menjadi salah satu simbol perjuangan mempertahankan kemerdekaan."],
-  ["Perjuangan Diplomasi","Indonesia menempuh berbagai perundingan, termasuk Perjanjian Linggarjati dan Perjanjian Renville."],
-  ["Serangan Umum 1 Maret 1949","Serangan Umum 1 Maret menjadi salah satu peristiwa penting dalam menunjukkan bahwa Republik Indonesia dan kekuatan perjuangannya masih ada."],
-  ["Konferensi Meja Bundar","Konferensi Meja Bundar menghasilkan kesepakatan penyerahan kedaulatan pada 27 Desember 1949 kepada Republik Indonesia Serikat."]
- ]
+  title: "Mempertahankan Kemerdekaan",
+  period: "1945–1949",
+  intro: "Setelah proklamasi, Republik Indonesia menghadapi usaha Belanda untuk kembali menguasai Indonesia. Perjuangan dilakukan melalui perlawanan bersenjata, diplomasi, dan dukungan masyarakat.",
+  background: "Kedatangan pasukan Sekutu setelah Jepang menyerah disertai kepentingan Belanda untuk memulihkan kekuasaan kolonial. Situasi ini memunculkan konflik di berbagai daerah.",
+  sections: [
+    ["Kedatangan Sekutu dan NICA", "Pasukan Sekutu datang untuk melucuti tentara Jepang dan mengurus tawanan perang. Kehadiran NICA memicu ketegangan karena Belanda berusaha kembali berkuasa."],
+    ["Pertempuran Surabaya", "Pertempuran besar terjadi di Surabaya pada November 1945. Peristiwa ini menjadi salah satu simbol perlawanan rakyat dalam mempertahankan kemerdekaan."],
+    ["Perjanjian Linggarjati", "Perundingan Linggarjati menghasilkan kesepakatan mengenai pengakuan de facto Belanda terhadap Republik Indonesia atas Jawa, Madura, dan Sumatra."],
+    ["Perjanjian Renville", "Perundingan Renville berlangsung pada 1948 dan menghasilkan kesepakatan yang mempersempit wilayah kekuasaan Republik menurut garis demarkasi yang dikenal sebagai Garis Van Mook."],
+    ["Serangan Umum 1 Maret 1949", "Serangan Umum 1 Maret di Yogyakarta menunjukkan bahwa Republik Indonesia dan kekuatan militernya masih ada di tengah tekanan Belanda."],
+    ["Konferensi Meja Bundar", "KMB berlangsung pada 1949 dan menghasilkan kesepakatan penyerahan kedaulatan kepada Republik Indonesia Serikat pada 27 Desember 1949."]
+  ],
+  chronology: [
+    "10 November 1945: pertempuran besar di Surabaya.",
+    "1946: Perjanjian Linggarjati.",
+    "1948: Perjanjian Renville.",
+    "1 Maret 1949: Serangan Umum di Yogyakarta.",
+    "23 Agustus–2 November 1949: Konferensi Meja Bundar.",
+    "27 Desember 1949: penyerahan kedaulatan kepada RIS."
+  ],
+  figures: ["Jenderal Sudirman: panglima besar TNI.", "Bung Tomo: tokoh yang dikenal melalui pidato perjuangan Surabaya.", "Sutan Sjahrir: tokoh diplomasi dan perdana menteri.", "Mohammad Hatta: pemimpin diplomasi Indonesia."],
+  evidence: ["Naskah perjanjian Linggarjati dan Renville.", "Dokumen Konferensi Meja Bundar.", "Arsip diplomasi.", "Foto dan kesaksian perjuangan."],
+  impact: "Perjuangan diplomasi dan fisik mempertahankan keberadaan Republik serta membawa proses pengakuan kedaulatan Indonesia.",
+  sources: ["curriculum", "archive"],
+  note: "Penyerahan kedaulatan pada 1949 berlangsung kepada Republik Indonesia Serikat. Perubahan bentuk negara menjadi Negara Kesatuan Republik Indonesia terjadi pada 17 Agustus 1950."
 },
 {
- title:"Demokrasi Liberal dan Terpimpin",
- intro:"Periode 1950 hingga 1966 ditandai perubahan sistem politik, dinamika kabinet, Pemilu 1955, dan berkembangnya Demokrasi Terpimpin.",
- sections:[
-  ["Demokrasi Liberal","Pada 1950–1959, Indonesia menggunakan sistem parlementer. Kabinet mengalami beberapa kali pergantian di tengah dinamika politik."],
-  ["Pemilu 1955","Pemilihan umum pertama Indonesia dilaksanakan pada 1955 untuk memilih anggota DPR dan Konstituante."],
-  ["Konstituante","Konstituante bertugas menyusun undang-undang dasar baru, tetapi tidak berhasil mencapai kesepakatan mengenai dasar negara."],
-  ["Dekrit Presiden 5 Juli 1959","Dekrit Presiden membubarkan Konstituante dan memberlakukan kembali UUD 1945."],
-  ["Demokrasi Terpimpin","Pada periode ini, kekuasaan politik semakin terpusat pada presiden dan Indonesia mengalami ketegangan politik serta persoalan ekonomi."]
- ]
+  title: "Demokrasi Liberal dan Terpimpin",
+  period: "1950–1966",
+  intro: "Periode ini ditandai oleh perubahan sistem pemerintahan, pergantian kabinet, Pemilu 1955, perdebatan konstitusi, dan berkembangnya Demokrasi Terpimpin.",
+  background: "Setelah Indonesia kembali menjadi negara kesatuan pada 1950, sistem parlementer diterapkan. Berbagai partai politik berperan dalam pemerintahan dan proses pengambilan keputusan.",
+  sections: [
+    ["Demokrasi Parlementer", "Pada 1950–1959, kabinet bertanggung jawab kepada parlemen. Pergantian kabinet yang relatif sering menunjukkan dinamika politik dan tantangan dalam membangun stabilitas pemerintahan."],
+    ["Pemilu 1955", "Pemilu 1955 merupakan pemilihan umum nasional pertama Indonesia. Pemilu ini memilih anggota DPR dan Konstituante."],
+    ["Konstituante", "Konstituante bertugas menyusun undang-undang dasar baru. Perdebatan mengenai dasar negara dan konstitusi menyebabkan lembaga tersebut tidak berhasil mencapai kesepakatan."],
+    ["Dekrit Presiden 5 Juli 1959", "Presiden Soekarno mengeluarkan dekrit yang membubarkan Konstituante dan memberlakukan kembali UUD 1945."],
+    ["Demokrasi Terpimpin", "Pada periode ini, kekuasaan politik semakin terpusat pada presiden. Peran lembaga negara dan partai politik mengalami perubahan."],
+    ["Kondisi Ekonomi dan Politik", "Indonesia menghadapi persoalan ekonomi, ketegangan politik, dan konflik sosial yang semakin kompleks hingga pertengahan 1960-an."]
+  ],
+  chronology: [
+    "17 Agustus 1950: kembali ke Negara Kesatuan Republik Indonesia.",
+    "1955: Pemilu pertama Indonesia.",
+    "5 Juli 1959: Dekrit Presiden.",
+    "1965: krisis politik besar setelah peristiwa 30 September.",
+    "1966: perubahan arah kekuasaan politik."
+  ],
+  figures: ["Soekarno: presiden Indonesia pada periode ini.", "Mohammad Hatta: wakil presiden hingga 1956.", "Mohammad Natsir: tokoh politik dan perdana menteri.", "Djuanda Kartawidjaja: perdana menteri yang memimpin Kabinet Djuanda."],
+  evidence: ["Dokumen Pemilu 1955.", "Risalah Konstituante.", "Naskah Dekrit Presiden 1959.", "Dokumen kabinet dan arsip pemerintahan."],
+  impact: "Periode ini menunjukkan tantangan membangun demokrasi, stabilitas politik, dan sistem pemerintahan setelah kemerdekaan.",
+  sources: ["curriculum", "archive"],
+  note: "Peristiwa politik 1965–1966 memiliki historiografi yang beragam. Gunakan lebih dari satu sumber dan bedakan fakta yang terdokumentasi dari interpretasi penulis."
 },
 {
- title:"Masa Orde Baru",
- intro:"Orde Baru merupakan periode pemerintahan yang berkembang sejak pertengahan 1960-an dan berakhir pada 1998.",
- sections:[
-  ["Awal Orde Baru","Perubahan politik setelah peristiwa 1965–1966 membawa Soeharto ke posisi kekuasaan dan kemudian menjadi presiden."],
-  ["Pembangunan Ekonomi","Pemerintah menjalankan program pembangunan, pembangunan infrastruktur, serta kebijakan di bidang pertanian dan pendidikan."],
-  ["Kehidupan Politik","Pemerintahan Orde Baru ditandai sentralisasi kekuasaan, pembatasan aktivitas politik, dan pengawasan terhadap pers."],
-  ["Krisis 1997–1998","Krisis ekonomi Asia berdampak besar pada Indonesia dan disertai tuntutan perubahan politik serta reformasi."],
-  ["Berakhirnya Orde Baru","Pada 21 Mei 1998, Soeharto menyatakan berhenti sebagai presiden. Peristiwa tersebut menandai berakhirnya Orde Baru."]
- ]
+  title: "Masa Orde Baru",
+  period: "1966/1967–1998",
+  intro: "Orde Baru merupakan periode pemerintahan di bawah kepemimpinan Soeharto yang berlangsung hingga 1998. Periode ini ditandai program pembangunan ekonomi sekaligus pemusatan kekuasaan politik.",
+  background: "Perubahan politik pada 1965–1966 membawa perubahan besar dalam struktur pemerintahan. Soeharto memperoleh kewenangan politik yang semakin luas dan kemudian menjadi presiden.",
+  sections: [
+    ["Awal Orde Baru", "Surat Perintah 11 Maret 1966 menjadi salah satu peristiwa penting dalam perubahan kekuasaan. Soeharto kemudian diangkat sebagai pejabat presiden pada 1967 dan presiden pada 1968."],
+    ["Pembangunan Ekonomi", "Pemerintah menjalankan program pembangunan jangka panjang, pembangunan infrastruktur, kebijakan pertanian, dan program pendidikan. Hasil pembangunan tidak dirasakan secara merata oleh seluruh masyarakat."],
+    ["Kehidupan Politik", "Pemerintahan Orde Baru ditandai dominasi Golkar, peran besar militer dalam politik, penyederhanaan partai, serta pembatasan kebebasan politik dan pers."],
+    ["Kehidupan Sosial", "Pembangunan ekonomi dan urbanisasi mengubah kehidupan masyarakat. Pada saat yang sama, persoalan ketimpangan, pelanggaran hak, dan kritik terhadap pemerintah menjadi bagian dari sejarah periode ini."],
+    ["Krisis Ekonomi 1997–1998", "Krisis moneter Asia berdampak besar terhadap Indonesia. Nilai rupiah melemah, harga kebutuhan meningkat, dan kondisi sosial ekonomi masyarakat memburuk."],
+    ["Berakhirnya Orde Baru", "Gerakan mahasiswa dan masyarakat mendorong perubahan politik. Pada 21 Mei 1998, Soeharto mengundurkan diri dari jabatan presiden."]
+  ],
+  chronology: [
+    "1966: perubahan kekuasaan politik melalui proses yang kompleks.",
+    "1967: Soeharto menjadi pejabat presiden.",
+    "1968: Soeharto diangkat sebagai presiden.",
+    "1970-an hingga 1990-an: program pembangunan dan sentralisasi pemerintahan.",
+    "1997: krisis ekonomi Asia berdampak pada Indonesia.",
+    "21 Mei 1998: Soeharto mengundurkan diri."
+  ],
+  figures: ["Soeharto: presiden pada masa Orde Baru.", "B.J. Habibie: wakil presiden yang kemudian menjadi presiden pada 1998.", "Tokoh mahasiswa dan masyarakat: berperan dalam gerakan reformasi."],
+  evidence: ["Dokumen kebijakan pembangunan.", "Data ekonomi dan statistik pemerintah.", "Arsip media dan surat kabar.", "Dokumen gerakan reformasi dan kesaksian masyarakat."],
+  impact: "Orde Baru meninggalkan warisan pembangunan infrastruktur dan perubahan ekonomi, sekaligus persoalan demokrasi, kebebasan sipil, ketimpangan, dan akuntabilitas pemerintahan.",
+  sources: ["orde", "curriculum", "archive"],
+  note: "Penilaian terhadap Orde Baru perlu mempertimbangkan berbagai aspek, termasuk ekonomi, politik, sosial, dan pengalaman kelompok masyarakat yang berbeda."
 },
 {
- title:"Era Reformasi",
- intro:"Era Reformasi dimulai pada 1998 dan ditandai berbagai perubahan dalam sistem politik, hukum, pemerintahan, serta kehidupan masyarakat.",
- sections:[
-  ["Awal Reformasi","Gerakan Reformasi 1998 mendorong perubahan pemerintahan, demokratisasi, dan pembaruan kehidupan bernegara."],
-  ["Amandemen UUD 1945","UUD 1945 mengalami empat tahap perubahan pada 1999 hingga 2002. Perubahan tersebut memengaruhi struktur lembaga negara dan sistem ketatanegaraan."],
-  ["Pemilu dan Demokrasi","Pemilihan umum berkembang menjadi lebih kompetitif. Pemilihan presiden secara langsung pertama kali dilaksanakan pada 2004."],
-  ["Otonomi Daerah","Pemerintah daerah memperoleh kewenangan lebih besar untuk mengatur sejumlah urusan pemerintahan sesuai ketentuan hukum."],
-  ["Tantangan Masa Kini","Indonesia terus menghadapi tantangan dalam pemberantasan korupsi, pemerataan pembangunan, pendidikan, lingkungan, dan penguatan demokrasi."]
- ]
+  title: "Era Reformasi",
+  period: "1998–sekarang",
+  intro: "Era Reformasi dimulai setelah pengunduran diri Soeharto pada 21 Mei 1998. Periode ini ditandai perubahan sistem politik, penguatan demokrasi, pembaruan konstitusi, dan tuntutan transparansi pemerintahan.",
+  background: "Krisis ekonomi, demonstrasi mahasiswa, dan tuntutan masyarakat mendorong perubahan politik. Reformasi menjadi upaya memperbaiki sistem pemerintahan dan memperluas partisipasi masyarakat.",
+  sections: [
+    ["Awal Reformasi", "Pengunduran diri Soeharto pada Mei 1998 membuka babak baru dalam kehidupan politik Indonesia. B.J. Habibie kemudian menjadi presiden."],
+    ["Amandemen UUD 1945", "UUD 1945 mengalami empat tahap perubahan pada 1999–2002. Perubahan tersebut memengaruhi pembagian kekuasaan, lembaga negara, hak asasi manusia, dan sistem pemerintahan."],
+    ["Pemilu Demokratis", "Pemilu menjadi lebih kompetitif. Pada 2004, Indonesia menyelenggarakan pemilihan presiden secara langsung oleh rakyat untuk pertama kalinya."],
+    ["Otonomi Daerah", "Otonomi daerah memberikan kewenangan lebih besar kepada pemerintah daerah dalam mengelola sejumlah urusan pemerintahan sesuai peraturan perundang-undangan."],
+    ["Kebebasan Pers dan Masyarakat Sipil", "Reformasi membuka ruang lebih luas bagi kebebasan pers, organisasi masyarakat, dan partisipasi publik."],
+    ["Tantangan Indonesia Modern", "Indonesia masih menghadapi persoalan korupsi, pemerataan pembangunan, kualitas pendidikan, lingkungan, ketimpangan, dan penguatan demokrasi."]
+  ],
+  chronology: [
+    "21 Mei 1998: Soeharto mengundurkan diri.",
+    "1999: Pemilu pertama pada era Reformasi.",
+    "1999–2002: empat tahap amandemen UUD 1945.",
+    "2004: pemilihan presiden langsung pertama.",
+    "2000-an hingga sekarang: perkembangan demokrasi dan desentralisasi."
+  ],
+  figures: ["B.J. Habibie: presiden pertama pada era Reformasi.", "Abdurrahman Wahid: presiden setelah Habibie.", "Megawati Soekarnoputri: presiden 2001–2004.", "Tokoh masyarakat dan mahasiswa: bagian penting dari gerakan reformasi."],
+  evidence: ["Naskah amandemen UUD 1945.", "Dokumen Pemilu.", "Undang-undang dan peraturan otonomi daerah.", "Arsip media dan laporan lembaga negara."],
+  impact: "Reformasi mengubah struktur ketatanegaraan dan memperluas ruang demokrasi. Perjalanan reformasi tetap berlangsung dan menghadapi tantangan yang terus berkembang.",
+  sources: ["curriculum", "archive"],
+  note: "Era Reformasi masih berlangsung. Analisis peristiwa kontemporer perlu menggunakan sumber terbaru, dokumen resmi, dan laporan dari berbagai pihak."
 }
 ];
 
+// FUNGSI PENGAMAN TEKS HTML
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+// MEMBUAT DAFTAR HTML
+function renderList(items) {
+  if (!items || !items.length) return "<p>Belum tersedia.</p>";
+
+  return `<ul>${items.map(item =>
+    `<li>${escapeHTML(item)}</li>`
+  ).join("")}</ul>`;
+}
+
+// MENAMPILKAN REFERENSI
+function renderSources(sourceKeys) {
+  return sourceKeys.map(key => {
+    const source = references[key];
+    if (!source) return "";
+
+    return `
+      <div class="source">
+        <a href="${escapeHTML(source.url)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          ${escapeHTML(source.title)}
+        </a>
+        <small>${escapeHTML(source.author)}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+// MEMBUKA HALAMAN MATERI
 function showDetail(index) {
   const material = materials[index];
   if (!material) return;
 
   mainSections.forEach(section => {
-    section.style.display = 'none';
+    section.style.display = "none";
   });
 
   detailTitle.textContent = material.title;
 
   let html = `
+    <p class="year">${escapeHTML(material.period)}</p>
+
     <div class="detail-intro">
-      <p>${material.intro}</p>
+      <strong>Pengantar Materi</strong>
+      <p>${escapeHTML(material.intro)}</p>
     </div>
+
+    <h2>Latar Belakang</h2>
+    <p>${escapeHTML(material.background)}</p>
+
+    <h2>Pembahasan Materi</h2>
   `;
 
   material.sections.forEach((section, i) => {
     html += `
-      <h2>${i + 1}. ${section[0]}</h2>
-      <p>${section[1]}</p>
+      <h2>${i + 1}. ${escapeHTML(section[0])}</h2>
+      <p>${escapeHTML(section[1])}</p>
     `;
   });
 
   html += `
+    <h2>Kronologi Peristiwa</h2>
+    ${renderList(material.chronology)}
+
+    <h2>Tokoh-Tokoh Penting</h2>
+    ${renderList(material.figures)}
+
+    <h2>Bukti dan Peninggalan Sejarah</h2>
+    ${renderList(material.evidence)}
+
+    <h2>Dampak bagi Indonesia</h2>
+    <p>${escapeHTML(material.impact)}</p>
+
+    <h2>Referensi dan Sumber Belajar</h2>
+    <p>
+      Referensi berikut merupakan bahan awal untuk mempelajari
+      topik ini lebih lanjut. Periksa isi dokumen dan relevansinya
+      sebelum menggunakannya dalam tulisan akademis.
+    </p>
+
+    <div class="sources">
+      ${renderSources(material.sources)}
+    </div>
+
     <div class="detail-note">
-      <strong>Catatan belajar:</strong>
-      Materi ini merupakan pengantar. Untuk memahami sejarah secara lebih mendalam,
-      bandingkan berbagai sumber dan perhatikan konteks zamannya.
+      <strong>Catatan Sejarah dan Penelitian:</strong>
+      <p>${escapeHTML(material.note)}</p>
+    </div>
+
+    <div class="detail-note">
+      <strong>Bagaimana memahami sumber sejarah?</strong>
+      <p>
+        Sumber primer berasal dari masa atau pelaku peristiwa,
+        misalnya prasasti, arsip, surat, foto, dan dokumen sezaman.
+        Sumber sekunder merupakan hasil kajian yang membahas
+        sumber sejarah, seperti buku penelitian dan artikel ilmiah.
+        Bandingkan beberapa sumber sebelum mengambil kesimpulan.
+      </p>
     </div>
   `;
 
   detailText.innerHTML = html;
-  detailPage.style.display = 'block';
-  window.scrollTo(0, 0);
+  detailPage.style.display = "block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// KEMBALI KE DAFTAR SEJARAH
 function closeDetail() {
-  detailPage.style.display = 'none';
+  detailPage.style.display = "none";
 
   mainSections.forEach(section => {
-    section.style.display = '';
+    section.style.display = "";
   });
 
-  window.scrollTo(0, document.getElementById('periode').offsetTop);
+  document.getElementById("periode").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
+// EVENT KARTU SEJARAH
 cards.forEach(card => {
   const index = Number(card.dataset.index);
 
-  card.addEventListener('click', () => {
+  card.addEventListener("click", () => {
     showDetail(index);
   });
 
-  card.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       showDetail(index);
     }
   });
 });
 
-document.getElementById('backButton').addEventListener('click', closeDetail);
+// TOMBOL KEMBALI
+document.getElementById("backButton")
+  .addEventListener("click", closeDetail);
 
-search.addEventListener('input', () => {
-  const q = search.value.toLocaleLowerCase('id');
+// FITUR PENCARIAN
+search.addEventListener("input", () => {
+  const query = search.value.toLocaleLowerCase("id");
   let shown = 0;
 
   cards.forEach(card => {
-    const match = card.innerText.toLocaleLowerCase('id').includes(q);
+    const match = card.innerText
+      .toLocaleLowerCase("id")
+      .includes(query);
+
     card.hidden = !match;
     if (match) shown++;
   });
 
   empty.hidden = shown !== 0;
 });
-</script>
-
-</body>
-</html>
