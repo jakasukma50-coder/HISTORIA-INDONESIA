@@ -683,107 +683,196 @@ footer strong { color:#fff; }
 const search = document.getElementById('search');
 const cards = [...document.querySelectorAll('#cards .card')];
 const empty = document.getElementById('empty');
+
 const detailPage = document.getElementById('detailPage');
 const detailTitle = document.getElementById('detailTitle');
 const detailText = document.getElementById('detailText');
-const mainSections = ['beranda','periode','linimasa','sumber']
-  .map(id => document.getElementById(id)).filter(Boolean);
 
-// Materi inti: disusun mengikuti urutan 11 kartu pada halaman utama.
+const mainSections = [
+  document.getElementById('beranda'),
+  document.getElementById('periode'),
+  document.getElementById('linimasa'),
+  document.getElementById('sumber')
+];
+
 const materials = [
-{title:'Awal Kehidupan Nusantara',intro:'Masa praaksara adalah masa sebelum masyarakat mengenal tulisan. Kehidupan masa ini direkonstruksi melalui fosil, artefak, sisa hunian, lingkungan, dan penelitian arkeologi.',sections:[['Pengertian praaksara','Istilah praaksara berarti masa sebelum adanya bukti tulisan yang dikenal dari suatu masyarakat. Batas akhir masa praaksara tidak sama di semua wilayah karena tradisi tulis berkembang pada waktu berbeda.'],['Manusia purba dan lingkungan','Fosil manusia dan hewan membantu peneliti memahami perubahan biologis, lingkungan, serta persebaran manusia. Temuan di Sangiran dan situs lain menjadi bagian penting penelitian evolusi manusia.'],['Berburu dan meramu','Kelompok manusia memanfaatkan tumbuhan, hewan, dan sumber alam sekitar. Pola hidup, alat, serta tempat tinggal berubah mengikuti lingkungan dan perkembangan teknologi.'],['Bercocok tanam dan menetap','Pengetahuan menghasilkan makanan melalui pertanian dan peternakan berkembang secara bertahap. Di sejumlah tempat, kehidupan menetap dan pembagian kegiatan sosial menjadi lebih kompleks.'],['Tradisi megalitik','Menhir, dolmen, sarkofagus, dan punden berundak merupakan bentuk peninggalan tradisi megalitik. Fungsi dan maknanya harus ditafsirkan dengan melihat konteks situs dan temuan lain.']]},
-{title:'Kerajaan Hindu-Buddha',intro:'Kerajaan bercorak Hindu-Buddha berkembang melalui jaringan perdagangan, pelayaran, hubungan politik, dan pertukaran budaya. Masyarakat Nusantara mengolah pengaruh luar sesuai tradisi setempat.',sections:[['Sumber sejarah','Prasasti, berita asing, karya sastra, arca, candi, dan situs permukiman digunakan bersama-sama. Setiap sumber memiliki konteks, tujuan, dan keterbatasan.'],['Kutai dan Tarumanegara','Prasasti Yupa dari wilayah Kutai dan prasasti-prasasti Tarumanegara merupakan bukti tertulis penting mengenai penguasa, kegiatan keagamaan, dan kehidupan politik awal.'],['Sriwijaya','Prasasti abad ke-7 seperti Kedukan Bukit dan Talang Tuwo menjadi bukti penting perkembangan Sriwijaya. Jaringan maritimnya menghubungkan berbagai pelabuhan dan pusat pembelajaran Buddha.'],['Mataram Kuno hingga Singhasari','Jawa memiliki sejumlah kerajaan dan dinasti dengan peninggalan prasasti, candi, serta karya sastra. Borobudur dan Prambanan memperlihatkan kemampuan arsitektur dan kehidupan keagamaan pada masanya.'],['Majapahit','Majapahit berdiri pada akhir abad ke-13. Nagarakretagama yang ditulis Mpu Prapanca pada 1365 merupakan sumber penting, tetapi perlu dibandingkan dengan prasasti dan bukti arkeologi Trowulan.'],['Warisan','Candi, arca, prasasti, sistem irigasi, sastra, dan tradisi budaya memperlihatkan proses adaptasi serta perkembangan masyarakat Nusantara.']]},
-{title:'Kesultanan Islam',intro:'Islamisasi Nusantara merupakan proses panjang yang melibatkan perdagangan, pelayaran, pendidikan, dakwah, hubungan keluarga, dan interaksi budaya. Waktu dan jalurnya berbeda di setiap daerah.',sections:[['Jaringan perdagangan','Pelabuhan di pesisir Sumatra, Jawa, Kalimantan, Sulawesi, dan Maluku terhubung dengan jaringan perdagangan Asia. Pedagang dan ulama menjadi bagian dari interaksi tersebut.'],['Samudra Pasai dan Aceh','Samudra Pasai dikenal melalui bukti numismatik, makam, dan sumber tertulis. Kesultanan Aceh kemudian berkembang sebagai kekuatan politik dan perdagangan di kawasan Selat Malaka.'],['Kesultanan di Jawa','Demak, Banten, Cirebon, dan Mataram Islam memiliki peran berbeda dalam sejarah politik, perdagangan, pendidikan, dan kebudayaan Jawa.'],['Kesultanan Indonesia Timur','Ternate, Tidore, dan Gowa-Tallo terhubung dengan perdagangan rempah dan persaingan kekuatan regional maupun Eropa.'],['Warisan','Masjid, makam, manuskrip, pesantren, tradisi lisan, seni, dan hukum lokal menjadi sumber untuk mempelajari perkembangan Islam Nusantara.']]},
-{title:'Kolonialisme dan Perlawanan',intro:'Kolonialisme di Nusantara terbentuk melalui persaingan dagang, monopoli, perjanjian, intervensi politik, dan kekuatan militer. Pengalaman masyarakat berbeda menurut wilayah dan masa.',sections:[['Kedatangan bangsa Eropa','Portugis, Spanyol, Belanda, dan Inggris datang dalam persaingan menguasai jalur perdagangan serta komoditas bernilai tinggi, terutama rempah-rempah.'],['VOC','VOC didirikan pada 1602 sebagai perusahaan dagang Belanda. Dalam perkembangannya, VOC memperoleh hak istimewa dan menjalankan fungsi politik serta militer. VOC dibubarkan pada 1799.'],['Pemerintahan kolonial','Setelah VOC bubar, pemerintah Belanda mengambil alih banyak urusan kolonial. Kebijakan ekonomi, pajak, perkebunan, dan infrastruktur mengubah kehidupan masyarakat.'],['Tanam Paksa','Sistem Tanam Paksa diperkenalkan pada 1830 di bawah Gubernur Jenderal Van den Bosch. Pelaksanaan dan dampaknya berbeda antardaerah serta menimbulkan beban berat bagi banyak penduduk.'],['Perlawanan','Perlawanan terjadi di berbagai daerah, antara lain Perang Diponegoro, Perang Padri, Perang Aceh, dan perlawanan di Maluku. Sebab, pemimpin, dan konteks tiap perlawanan tidak sama.']]},
-{title:'Pergerakan Nasional',intro:'Pergerakan nasional berkembang melalui pendidikan, pers, organisasi, gagasan politik, dan jaringan antardaerah. Kemerdekaan merupakan hasil proses panjang dengan banyak pelaku.',sections:[['Latar belakang','Pendidikan modern, perubahan sosial, perkembangan pers, dan ketidakadilan kolonial mendorong lahirnya kelompok terpelajar serta organisasi modern.'],['Budi Utomo','Budi Utomo berdiri pada 20 Mei 1908. Tanggal tersebut kemudian diperingati sebagai Hari Kebangkitan Nasional, meskipun nasionalisme tumbuh melalui proses dan organisasi yang lebih luas.'],['Organisasi dan gagasan','Sarekat Islam, Indische Partij, Perhimpunan Indonesia, organisasi pemuda, dan kelompok politik lain mengembangkan strategi serta gagasan yang beragam.'],['Sumpah Pemuda','Kongres Pemuda II pada 27–28 Oktober 1928 menghasilkan ikrar satu tanah air, satu bangsa, dan satu bahasa persatuan: Indonesia.'],['Perkembangan menuju kemerdekaan','Pers, pendidikan, organisasi, dan perdebatan politik memperluas gagasan kebangsaan serta membentuk jaringan perjuangan.']]},
-{title:'Pendudukan Jepang',intro:'Pendudukan Jepang di Indonesia berlangsung pada 1942–1945 dalam konteks Perang Dunia II dan Perang Pasifik. Pemerintahan militer mengubah kehidupan politik, ekonomi, sosial, dan budaya.',sections:[['Awal pendudukan','Pasukan Jepang menyerang Hindia Belanda pada awal 1942. Belanda menyerah kepada Jepang di Kalijati pada 8 Maret 1942.'],['Pemerintahan militer','Wilayah Indonesia dibagi dalam beberapa wilayah pemerintahan militer. Kebijakan diarahkan untuk mendukung kebutuhan perang Jepang.'],['Dampak bagi masyarakat','Pengerahan romusha, pengumpulan hasil bumi, kelangkaan barang, sensor, dan kekerasan menimbulkan penderitaan luas. Pengalaman masyarakat tidak seragam di semua daerah.'],['Organisasi','Putera, Jawa Hokokai, PETA, dan Heiho dibentuk dalam konteks kebijakan pendudukan dengan fungsi dan kedudukan berbeda.'],['Persiapan kemerdekaan','BPUPKI dan PPKI menjadi bagian penting dalam pembahasan dasar negara, rancangan konstitusi, dan persiapan pembentukan negara Indonesia.']]},
-{title:'Proklamasi Kemerdekaan',intro:'Proklamasi 17 Agustus 1945 merupakan pernyataan kemerdekaan Indonesia. Peristiwa ini berkaitan dengan kekalahan Jepang, dinamika golongan muda dan tua, serta persiapan pembentukan negara.',sections:[['Situasi internasional','Jepang mengumumkan penerimaan syarat penyerahan kepada Sekutu pada Agustus 1945. Berita tersebut menciptakan situasi politik yang mendesak di Indonesia.'],['Rengasdengklok','Pada 16 Agustus 1945, Soekarno dan Mohammad Hatta dibawa ke Rengasdengklok oleh sejumlah pemuda. Peristiwa ini berkaitan dengan perbedaan pandangan mengenai waktu proklamasi.'],['Perumusan teks','Teks proklamasi dirumuskan di rumah Laksamana Tadashi Maeda oleh Soekarno, Mohammad Hatta, dan Ahmad Soebardjo, kemudian diketik oleh Sayuti Melik.'],['Pembacaan proklamasi','Pada 17 Agustus 1945, Soekarno didampingi Mohammad Hatta membacakan proklamasi di Pegangsaan Timur 56, Jakarta.'],['Pembentukan negara','Pada 18 Agustus 1945, PPKI mengesahkan UUD 1945 serta memilih Soekarno dan Mohammad Hatta sebagai presiden dan wakil presiden.']]},
-{title:'Mempertahankan Kemerdekaan',intro:'Pada 1945–1949, Republik Indonesia menghadapi upaya Belanda untuk kembali berkuasa. Perjuangan dilakukan melalui perlawanan bersenjata, diplomasi, dan pembentukan dukungan internasional.',sections:[['Kedatangan Sekutu dan NICA','Pasukan Sekutu datang untuk menerima penyerahan Jepang dan mengurus tawanan perang. Kehadiran NICA serta upaya Belanda memulihkan kekuasaan memicu konflik.'],['Pertempuran Surabaya','Pertempuran besar terjadi pada November 1945. Peristiwa ini menjadi simbol perlawanan, tetapi perjuangan juga berlangsung di banyak daerah lain.'],['Diplomasi','Perundingan Linggarjati (1946) dan Renville (1948) menunjukkan bahwa jalur diplomasi berjalan berdampingan dengan perjuangan di lapangan.'],['Agresi Militer dan Serangan Umum','Agresi Militer Belanda I terjadi pada 1947 dan II pada 1948. Serangan Umum 1 Maret 1949 di Yogyakarta menjadi salah satu peristiwa penting dalam menunjukkan keberadaan Republik.'],['Konferensi Meja Bundar','KMB berlangsung pada 1949 dan menghasilkan kesepakatan penyerahan kedaulatan kepada Republik Indonesia Serikat pada 27 Desember 1949.']]},
-{title:'Demokrasi Liberal dan Terpimpin',intro:'Periode 1950–1966 ditandai sistem parlementer, pergantian kabinet, Pemilu 1955, perdebatan Konstituante, Dekrit Presiden 1959, dan berkembangnya Demokrasi Terpimpin.',sections:[['Kembali menjadi negara kesatuan','Pada 17 Agustus 1950, Indonesia kembali menjadi Negara Kesatuan Republik Indonesia dengan UUD Sementara 1950.'],['Sistem parlementer','Kabinet bertanggung jawab kepada parlemen. Pergantian kabinet terjadi berulang di tengah persaingan partai dan persoalan politik-ekonomi.'],['Pemilu 1955','Pemilu pertama Indonesia dilaksanakan untuk memilih anggota DPR dan Konstituante. Pemilu ini menjadi tonggak penting partisipasi politik.'],['Dekrit Presiden 1959','Pada 5 Juli 1959, Presiden mengeluarkan dekrit yang membubarkan Konstituante dan memberlakukan kembali UUD 1945.'],['Demokrasi Terpimpin dan krisis','Kekuasaan politik semakin terpusat pada presiden. Ketegangan politik dan ekonomi meningkat, disusul krisis besar pada 1965–1966. Peristiwa periode ini masih menjadi bidang kajian historiografi.']]},
-{title:'Masa Orde Baru',intro:'Orde Baru berkembang setelah perubahan politik 1965–1966 dan berakhir pada Mei 1998. Periode ini mencakup pembangunan ekonomi, sentralisasi kekuasaan, pembatasan politik, serta persoalan hak asasi manusia.',sections:[['Peralihan kekuasaan','Surat Perintah 11 Maret 1966 menjadi salah satu dokumen penting dalam proses peralihan kekuasaan. Soeharto kemudian menjadi pejabat presiden pada 1967 dan presiden pada 1968.'],['Pembangunan','Pemerintah menjalankan Rencana Pembangunan Lima Tahun, pembangunan infrastruktur, kebijakan pertanian, dan program pendidikan. Hasil pembangunan tidak terdistribusi merata.'],['Kehidupan politik','Pemerintahan ditandai sentralisasi, dominasi Golkar, pembatasan oposisi, pengawasan pers, serta kontrol terhadap organisasi masyarakat.'],['Persoalan dan kritik','Korupsi, kolusi, nepotisme, pelanggaran hak, dan pembatasan kebebasan menjadi bagian penting dari kajian kritis periode Orde Baru.'],['Krisis dan berakhirnya Orde Baru','Krisis finansial Asia sejak 1997 memperburuk keadaan ekonomi. Setelah gelombang demonstrasi dan tekanan politik, Soeharto mengundurkan diri pada 21 Mei 1998.']]},
-{title:'Era Reformasi',intro:'Era Reformasi dimulai pada 1998 dan ditandai perubahan konstitusi, demokratisasi, kebebasan pers, desentralisasi, serta pembaruan lembaga negara. Periode ini masih berlangsung.',sections:[['Awal Reformasi','Gerakan 1998 mendorong pengunduran diri Soeharto dan perubahan dalam tata kelola pemerintahan. Tuntutan reformasi mencakup demokratisasi dan pemberantasan korupsi.'],['Amandemen UUD 1945','UUD 1945 mengalami empat tahap perubahan pada 1999–2002. Perubahan tersebut mengatur ulang sejumlah kewenangan lembaga negara dan memperkuat mekanisme konstitusional.'],['Pemilu dan demokrasi','Pemilu 1999 menjadi pemilu pertama era Reformasi. Pemilihan presiden secara langsung pertama kali diselenggarakan pada 2004.'],['Otonomi daerah','Desentralisasi memberi pemerintah daerah kewenangan lebih luas dalam mengelola sejumlah urusan pemerintahan sesuai peraturan perundang-undangan.'],['Tantangan kontemporer','Penguatan hukum, pemberantasan korupsi, pemerataan pembangunan, kualitas pendidikan, kebebasan sipil, dan lingkungan tetap menjadi isu penting.']]}
-];
-
-// Pengayaan: kronologi, bukti sejarah, istilah, dan referensi sesuai topik.
-const researchData = [
-{terms:['Praaksara','Fosil','Artefak','Arkeologi','Megalitik'],chronology:[['Paleolitikum','Penggunaan alat batu sederhana dan pola hidup berburu-meramu.'],['Mesolitikum','Pola hunian dan pemanfaatan sumber daya lingkungan semakin beragam.'],['Neolitikum','Bercocok tanam dan kehidupan menetap berkembang di sejumlah wilayah.'],['Tradisi megalitik','Pendirian bangunan batu besar dalam tradisi sosial dan kepercayaan.']],evidence:['Fosil manusia dan hewan.','Alat batu, alat tulang, dan sisa hunian.','Lukisan gua serta bangunan megalitik.'],sources:[['Modul belajar IPS-Sejarah untuk calon guru (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/'],['Sangiran — Balai Pelestarian Situs Manusia Purba','Situs dan informasi warisan arkeologi','https://kebudayaan.kemdikbud.go.id/bpsmp-sangiran/']],caution:'Pembagian zaman merupakan kerangka umum. Perkembangan budaya tidak serentak di seluruh kepulauan.'},
-{terms:['Prasasti','Epigrafi','Kakawin','Maritim','Arkeologi'],chronology:[['Abad ke-4–5 M','Prasasti Yupa dan prasasti Tarumanegara menjadi bukti tertulis kerajaan awal.'],['Abad ke-7 M','Prasasti Sriwijaya menunjukkan perkembangan kekuasaan dan aktivitas keagamaan.'],['Abad ke-8–10 M','Mataram Kuno meninggalkan prasasti dan kompleks candi.'],['1293 M','Tahun yang umum digunakan sebagai awal berdirinya Majapahit.'],['1365 M','Nagarakretagama disusun oleh Mpu Prapanca.']],evidence:['Prasasti Yupa, Ciaruteun, dan Kedukan Bukit.','Nagarakretagama sebagai karya sastra istana.','Situs arkeologi Trowulan, candi, dan arca.'],sources:[['Wibowo (2024), Nagarakertagama dan Trowulan — Berkala Arkeologi','Artikel jurnal arkeologi','https://ejournal.brin.go.id/berkalaarkeologi/article/view/5466'],['Kusumohartono, Pendekatan Lingkungan dalam Rekonstruksi Trowulan Kuna — Berkala Arkeologi','Artikel penelitian arkeologi','https://ejournal.brin.go.id/berkalaarkeologi/article/view/5441'],['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/']],caution:'Nagarakretagama adalah karya sastra istana. Cocokkan keterangannya dengan prasasti dan bukti arkeologi; lokasi dan tafsir beberapa unsur masih diteliti.'},
-{terms:['Islamisasi','Kesultanan','Ulama','Jaringan maritim','Manuskrip'],chronology:[['Sekitar abad ke-13','Samudra Pasai menjadi salah satu kesultanan Islam awal yang dikenal dari sumber sejarah.'],['Abad ke-15–16','Kesultanan Islam tumbuh di sejumlah pusat perdagangan Nusantara.'],['Abad ke-16–17','Aceh, Demak, Banten, Ternate, Tidore, dan Gowa-Tallo berperan dalam jaringan regional.']],evidence:['Batu nisan dan makam.','Naskah keagamaan dan manuskrip lokal.','Masjid kuno, catatan perjalanan, dan sumber perdagangan.'],sources:[['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/'],['Sejarah Nusantara — ANRI','Arsip dan sumber sejarah','https://sejarah-nusantara.anri.go.id/id/archive/']],caution:'Proses Islamisasi tidak memiliki satu jalur tunggal. Kronologi dan coraknya berbeda antarwilayah.'},
-{terms:['Kolonialisme','VOC','Monopoli','Tanam Paksa','Arsip'],chronology:[['1511','Portugis menguasai Malaka.'],['1602','VOC didirikan.'],['1799','VOC dibubarkan; aset dan urusannya diambil alih pemerintah Belanda.'],['1830','Sistem Tanam Paksa mulai diterapkan di Jawa.']],evidence:['Arsip administrasi dan surat VOC.','Perjanjian, laporan kolonial, dan peta.','Surat kabar, kesaksian lokal, serta catatan produksi dan pajak.'],sources:[['ANRI — Arsip VOC dan Sejarah Nusantara','Koleksi arsip primer dan pengantar arsip','https://sejarah-nusantara.anri.go.id/id/archive/'],['Gaastra — Tentang VOC dan arsipnya (ANRI)','Kajian sejarah VOC dan arsip','https://sejarah-nusantara.anri.go.id/id/about-the-voc-and-its-archives/'],['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/']],caution:'Arsip kolonial sering mencerminkan sudut pandang penguasa. Bandingkan dengan sumber lokal, kesaksian, dan penelitian sejarawan.'},
-{terms:['Nasionalisme','Organisasi modern','Pers','Kongres Pemuda','Politik Etis'],chronology:[['1908','Budi Utomo berdiri.'],['1912','Sarekat Islam berkembang sebagai organisasi massa.'],['1920-an','Organisasi politik dan pemuda memperluas gagasan kebangsaan.'],['27–28 Oktober 1928','Kongres Pemuda II dan ikrar Sumpah Pemuda.']],evidence:['Arsip organisasi dan surat kabar sezaman.','Dokumen Kongres Pemuda II.','Tulisan tokoh pergerakan dan laporan pemerintah kolonial.'],sources:[['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/'],['Buku Sejarah Pergerakan Nasional','Buku sejarah di repositori pendidikan','https://repositori.kemendikdasmen.go.id/12972/']],caution:'20 Mei 1908 diperingati sebagai Hari Kebangkitan Nasional, tetapi tumbuhnya nasionalisme melibatkan proses, organisasi, dan kelompok yang lebih luas.'},
-{terms:['Pendudukan militer','Romusha','PETA','BPUPKI','PPKI'],chronology:[['8 Maret 1942','Pemerintah Hindia Belanda menyerah kepada Jepang di Kalijati.'],['1943','Sejumlah organisasi bentukan Jepang dibentuk dalam konteks perang.'],['1944','Perdana Menteri Koiso menyampaikan janji kemerdekaan.'],['1945','BPUPKI dan PPKI berperan dalam persiapan kemerdekaan.']],evidence:['Dokumen pemerintahan militer Jepang.','Kesaksian penyintas romusha dan masyarakat.','Dokumen BPUPKI, PPKI, foto, dan surat kabar sezaman.'],sources:[['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/'],['Arsip Nasional Republik Indonesia','Lembaga arsip nasional','https://anri.go.id/']],caution:'Jangan menggambarkan pendudukan Jepang hanya sebagai masa persiapan kemerdekaan. Eksploitasi, kekerasan, dan penderitaan rakyat merupakan bagian penting periode ini.'},
-{terms:['Proklamasi','Rengasdengklok','BPUPKI','PPKI','Konstitusi'],chronology:[['15 Agustus 1945','Jepang menyatakan menerima syarat penyerahan kepada Sekutu.'],['16 Agustus 1945','Peristiwa Rengasdengklok dan proses perumusan teks proklamasi.'],['17 Agustus 1945','Proklamasi Kemerdekaan dibacakan di Jakarta.'],['18 Agustus 1945','PPKI mengesahkan UUD 1945 dan memilih presiden serta wakil presiden.']],evidence:['Naskah tulisan tangan dan naskah ketikan Proklamasi.','Foto pembacaan Proklamasi.','Notulen dan dokumen sidang PPKI.'],sources:[['Modul Proklamasi Kemerdekaan — Kemendikdasmen','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/20226'],['Arsip Nasional Republik Indonesia','Lembaga arsip nasional','https://anri.go.id/']],caution:'Proklamasi merupakan puncak proses panjang. Bedakan tanggal peristiwa, proses perumusan, dan pembentukan lembaga negara.'},
-{terms:['Revolusi','Diplomasi','Agresi Militer','Linggarjati','KMB'],chronology:[['1945','Pertempuran dan konflik berlangsung di sejumlah daerah.'],['1946','Perundingan Linggarjati menghasilkan kesepakatan.'],['1947','Agresi Militer Belanda I.'],['1948','Perjanjian Renville dan Agresi Militer Belanda II.'],['1 Maret 1949','Serangan Umum di Yogyakarta.'],['27 Desember 1949','Penyerahan kedaulatan kepada Republik Indonesia Serikat.']],evidence:['Naskah perjanjian dan dokumen diplomatik.','Arsip militer, foto, dan surat kabar sezaman.','Kesaksian pelaku dan catatan pemerintah.'],sources:[['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/'],['ANRI — Sejarah Nusantara','Koleksi arsip sejarah','https://sejarah-nusantara.anri.go.id/id/archive/']],caution:'Perjuangan berlangsung di banyak wilayah dan melibatkan diplomasi serta perlawanan. Jangan hanya memakai sudut pandang satu kota.'},
-{terms:['Parlementer','Konstituante','Pemilu 1955','Dekrit Presiden','Demokrasi Terpimpin'],chronology:[['17 Agustus 1950','Indonesia kembali menjadi negara kesatuan.'],['1955','Pemilu pertama untuk memilih DPR dan Konstituante.'],['5 Juli 1959','Dekrit Presiden memberlakukan kembali UUD 1945.'],['1965–1966','Krisis politik besar dan peralihan kekuasaan.']],evidence:['UUDS 1950 dan dokumen ketatanegaraan.','Hasil Pemilu 1955 serta dokumen Konstituante.','Pidato, surat kabar, dan arsip pemerintahan.'],sources:[['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/'],['Perpustakaan Nasional RI','Katalog dan koleksi sumber sejarah','https://www.perpusnas.go.id/']],caution:'Peristiwa 1965–1966 memiliki historiografi kompleks. Pisahkan fakta terdokumentasi, kesaksian, dan interpretasi; gunakan lebih dari satu kajian.'},
-{terms:['Orde Baru','Repelita','Sentralisasi','Krisis moneter','Reformasi'],chronology:[['1966','Supersemar menjadi dokumen penting dalam proses peralihan kekuasaan.'],['1967–1968','Soeharto menjadi pejabat presiden lalu presiden.'],['1970-an–1990-an','Program pembangunan dan pemerintahan terpusat berlangsung.'],['1997','Krisis finansial Asia berdampak besar pada Indonesia.'],['21 Mei 1998','Soeharto mengundurkan diri sebagai presiden.']],evidence:['Ketetapan MPR dan dokumen pemerintahan.','Data ekonomi, statistik pembangunan, dan arsip pers.','Laporan penelitian serta kesaksian masyarakat.'],sources:[['Modul Sejarah Masa Orde Baru — Kemendikdasmen','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/21937/'],['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/']],caution:'Penilaian Orde Baru perlu mempertimbangkan pembangunan, kondisi ekonomi, kehidupan politik, ketimpangan, dan pelanggaran hak asasi manusia.'},
-{terms:['Reformasi','Demokratisasi','Amandemen','Otonomi daerah','Pemilu langsung'],chronology:[['Mei 1998','Gerakan Reformasi mendorong berakhirnya pemerintahan Soeharto.'],['1999','Pemilu pertama era Reformasi dan perubahan pertama UUD 1945.'],['1999–2002','UUD 1945 mengalami empat tahap perubahan.'],['2004','Pemilihan presiden secara langsung pertama kali diselenggarakan.']],evidence:['Naskah perubahan UUD 1945.','Undang-undang pemilu dan otonomi daerah.','Dokumen lembaga negara, data pemilu, dan arsip media.'],sources:[['Majelis Permusyawaratan Rakyat RI','Dokumen dan informasi ketatanegaraan','https://www.mpr.go.id/'],['Modul belajar IPS-Sejarah (2021)','Modul pembelajaran resmi','https://repositori.kemendikdasmen.go.id/22701/']],caution:'Era Reformasi masih berlangsung. Analisis peristiwa terkini perlu menggunakan data terbaru dan membedakan fakta dari opini.'}
-];
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+{
+ title:"Awal Kehidupan Nusantara",
+ intro:"Masa praaksara adalah masa ketika manusia belum mengenal tulisan. Kehidupan manusia pada masa ini diketahui melalui fosil, artefak, dan peninggalan arkeologis.",
+ sections:[
+  ["Pengertian Masa Praaksara","Istilah praaksara berarti masa sebelum manusia mengenal tulisan. Akhir masa praaksara di setiap wilayah berbeda-beda, bergantung pada kapan masyarakat mulai meninggalkan bukti tertulis."],
+  ["Kehidupan Berburu dan Meramu","Pada tahap awal, manusia memenuhi kebutuhan dengan berburu hewan dan mengumpulkan tumbuhan. Mereka menggunakan alat sederhana dari batu, tulang, dan kayu."],
+  ["Masa Bercocok Tanam","Manusia mulai mengenal kegiatan menghasilkan makanan melalui bercocok tanam dan beternak. Kehidupan menetap berkembang dan permukiman menjadi lebih teratur."],
+  ["Tradisi Megalitik","Tradisi megalitik ditandai dengan bangunan batu besar, seperti menhir, dolmen, sarkofagus, dan punden berundak."],
+  ["Peninggalan Penting","Fosil manusia purba, alat batu, alat tulang, lukisan gua, dan bangunan megalitik menjadi sumber penting untuk mempelajari kehidupan masa praaksara."]
+ ]
+},
+{
+ title:"Kerajaan Hindu-Buddha",
+ intro:"Pengaruh Hindu-Buddha membentuk perkembangan politik, keagamaan, sastra, seni, dan arsitektur di berbagai wilayah Nusantara.",
+ sections:[
+  ["Masuknya Pengaruh Hindu-Buddha","Hubungan perdagangan dan pelayaran dengan kawasan Asia menjadi salah satu jalur pertukaran budaya. Masyarakat Nusantara kemudian mengolah pengaruh tersebut sesuai keadaan lokal."],
+  ["Kerajaan Kutai dan Tarumanegara","Kutai dikenal melalui prasasti Yupa di Kalimantan Timur. Tarumanegara berkembang di wilayah Jawa Barat dan meninggalkan sejumlah prasasti, termasuk prasasti Ciaruteun."],
+  ["Sriwijaya","Sriwijaya berkembang sebagai kekuatan maritim penting di Sumatra dan memiliki hubungan perdagangan serta keagamaan dengan berbagai wilayah Asia."],
+  ["Mataram Kuno dan Kerajaan di Jawa","Mataram Kuno meninggalkan warisan berupa kompleks candi, termasuk Borobudur dan Prambanan. Setelahnya berkembang kerajaan seperti Kediri dan Singhasari."],
+  ["Majapahit","Majapahit berdiri pada akhir abad ke-13 dan mencapai masa penting pada abad ke-14. Tokoh yang dikenal dalam perkembangannya antara lain Hayam Wuruk dan Gajah Mada."],
+  ["Warisan Sejarah","Prasasti, candi, arca, karya sastra, dan tradisi merupakan sumber untuk memahami perkembangan kerajaan Hindu-Buddha."]
+ ]
+},
+{
+ title:"Kesultanan Islam",
+ intro:"Perkembangan Islam di Nusantara berkaitan erat dengan perdagangan, pelayaran, pendidikan, dakwah, dan hubungan antarmasyarakat.",
+ sections:[
+  ["Jalur Penyebaran Islam","Islam berkembang melalui jaringan perdagangan maritim, hubungan keluarga, pendidikan agama, dakwah, dan interaksi budaya."],
+  ["Samudra Pasai dan Aceh","Samudra Pasai menjadi salah satu kesultanan Islam awal yang penting di kawasan Sumatra. Kesultanan Aceh kemudian berkembang sebagai kekuatan politik dan perdagangan."],
+  ["Kesultanan di Jawa","Demak, Banten, dan Mataram Islam memiliki peran dalam perkembangan politik, perdagangan, dan kebudayaan Islam di Jawa."],
+  ["Kesultanan di Indonesia Timur","Gowa-Tallo, Ternate, dan Tidore berkembang dalam jaringan perdagangan rempah-rempah dan hubungan maritim."],
+  ["Warisan Islam Nusantara","Warisan sejarahnya mencakup masjid, pesantren, manuskrip, tradisi keagamaan, seni, dan sastra."]
+ ]
+},
+{
+ title:"Kolonialisme dan Perlawanan",
+ intro:"Kedatangan bangsa Eropa membawa perubahan besar dalam perdagangan, pemerintahan, dan kehidupan masyarakat Nusantara.",
+ sections:[
+  ["Kedatangan Bangsa Eropa","Bangsa Portugis, Spanyol, Belanda, dan Inggris datang ke berbagai wilayah Nusantara dalam persaingan perdagangan dan penguasaan jalur rempah."],
+  ["VOC","VOC didirikan pada 1602 sebagai perusahaan dagang Belanda. Dalam perkembangannya, VOC memiliki kekuasaan politik dan militer di sejumlah wilayah."],
+  ["Pemerintahan Kolonial","Kebijakan kolonial memengaruhi pertanian, perdagangan, pajak, dan kehidupan sosial masyarakat. Salah satu kebijakan yang dikenal adalah sistem tanam paksa pada abad ke-19."],
+  ["Perlawanan di Berbagai Daerah","Perlawanan terhadap kekuasaan kolonial terjadi di banyak wilayah, antara lain Perang Diponegoro, Perang Padri, Perang Aceh, dan perlawanan rakyat di Maluku."],
+  ["Dampak Kolonialisme","Kolonialisme menimbulkan perubahan ekonomi dan sosial, sekaligus mendorong munculnya berbagai bentuk perlawanan dan kesadaran kebangsaan."]
+ ]
+},
+{
+ title:"Pergerakan Nasional",
+ intro:"Pergerakan nasional merupakan perkembangan organisasi, gagasan, dan tindakan bersama yang memperjuangkan kemajuan serta kemerdekaan Indonesia.",
+ sections:[
+  ["Latar Belakang","Pendidikan modern, perkembangan pers, perubahan sosial, dan munculnya kaum terpelajar ikut mendorong tumbuhnya kesadaran kebangsaan."],
+  ["Budi Utomo","Budi Utomo berdiri pada 20 Mei 1908 dan sering diperingati sebagai salah satu tonggak Kebangkitan Nasional."],
+  ["Organisasi Pergerakan","Sarekat Islam, Indische Partij, Perhimpunan Indonesia, dan organisasi lainnya mengembangkan gagasan serta strategi perjuangan yang beragam."],
+  ["Sumpah Pemuda 1928","Kongres Pemuda II pada 28 Oktober 1928 menghasilkan ikrar satu tanah air, satu bangsa, dan satu bahasa persatuan: Indonesia."],
+  ["Makna Pergerakan Nasional","Pergerakan nasional memperkuat gagasan persatuan lintas daerah dan menjadi bagian penting dari jalan menuju kemerdekaan."]
+ ]
+},
+{
+ title:"Pendudukan Jepang",
+ intro:"Pendudukan Jepang di Indonesia berlangsung pada 1942 hingga 1945 dan membawa perubahan besar dalam kehidupan masyarakat serta pemerintahan.",
+ sections:[
+  ["Awal Pendudukan","Jepang menguasai Hindia Belanda pada 1942 dalam rangkaian Perang Pasifik. Pemerintahan kolonial Belanda berakhir setelah kekalahannya."],
+  ["Pemerintahan Militer","Jepang membagi wilayah Indonesia ke dalam beberapa daerah pemerintahan militer. Kebijakan dan pengawasan dilakukan untuk mendukung kepentingan perang."],
+  ["Kehidupan Masyarakat","Masyarakat mengalami pengerahan tenaga romusha, kekurangan bahan kebutuhan, pembatasan informasi, dan berbagai tekanan."],
+  ["Organisasi Bentukan Jepang","Organisasi seperti Putera, Jawa Hokokai, PETA, dan Heiho memiliki fungsi berbeda dalam kebijakan pendudukan Jepang."],
+  ["Persiapan Kemerdekaan","BPUPKI dan PPKI menjadi bagian penting dalam pembahasan dasar negara serta persiapan pembentukan negara Indonesia."]
+ ]
+},
+{
+ title:"Proklamasi Kemerdekaan",
+ intro:"Proklamasi 17 Agustus 1945 menandai pernyataan kemerdekaan Indonesia setelah masa panjang penjajahan dan perjuangan.",
+ sections:[
+  ["Kekalahan Jepang","Pada Agustus 1945, Jepang menyerah kepada Sekutu. Keadaan tersebut membuka kesempatan bagi bangsa Indonesia untuk segera menyatakan kemerdekaan."],
+  ["Peristiwa Rengasdengklok","Golongan muda mendesak agar proklamasi segera dilaksanakan. Soekarno dan Mohammad Hatta dibawa ke Rengasdengklok pada 16 Agustus 1945."],
+  ["Perumusan Teks Proklamasi","Teks proklamasi dirumuskan di rumah Laksamana Tadashi Maeda oleh Soekarno, Mohammad Hatta, dan Ahmad Soebardjo."],
+  ["Pembacaan Proklamasi","Pada 17 Agustus 1945, Soekarno didampingi Mohammad Hatta membacakan Proklamasi Kemerdekaan di Jalan Pegangsaan Timur 56, Jakarta."],
+  ["Makna Proklamasi","Proklamasi menjadi pernyataan kemerdekaan dan dasar bagi pembentukan pemerintahan serta lembaga negara Indonesia."]
+ ]
+},
+{
+ title:"Mempertahankan Kemerdekaan",
+ intro:"Setelah proklamasi, Indonesia menghadapi usaha Belanda untuk kembali berkuasa. Perjuangan dilakukan melalui perlawanan bersenjata dan diplomasi.",
+ sections:[
+  ["Kedatangan Sekutu dan Belanda","Pasukan Sekutu datang setelah Jepang menyerah. Kedatangan NICA bersama Sekutu memicu ketegangan dan konflik di sejumlah wilayah."],
+  ["Pertempuran Surabaya","Pertempuran besar terjadi di Surabaya pada November 1945 dan menjadi salah satu simbol perjuangan mempertahankan kemerdekaan."],
+  ["Perjuangan Diplomasi","Indonesia menempuh berbagai perundingan, termasuk Perjanjian Linggarjati dan Perjanjian Renville."],
+  ["Serangan Umum 1 Maret 1949","Serangan Umum 1 Maret menjadi salah satu peristiwa penting dalam menunjukkan bahwa Republik Indonesia dan kekuatan perjuangannya masih ada."],
+  ["Konferensi Meja Bundar","Konferensi Meja Bundar menghasilkan kesepakatan penyerahan kedaulatan pada 27 Desember 1949 kepada Republik Indonesia Serikat."]
+ ]
+},
+{
+ title:"Demokrasi Liberal dan Terpimpin",
+ intro:"Periode 1950 hingga 1966 ditandai perubahan sistem politik, dinamika kabinet, Pemilu 1955, dan berkembangnya Demokrasi Terpimpin.",
+ sections:[
+  ["Demokrasi Liberal","Pada 1950–1959, Indonesia menggunakan sistem parlementer. Kabinet mengalami beberapa kali pergantian di tengah dinamika politik."],
+  ["Pemilu 1955","Pemilihan umum pertama Indonesia dilaksanakan pada 1955 untuk memilih anggota DPR dan Konstituante."],
+  ["Konstituante","Konstituante bertugas menyusun undang-undang dasar baru, tetapi tidak berhasil mencapai kesepakatan mengenai dasar negara."],
+  ["Dekrit Presiden 5 Juli 1959","Dekrit Presiden membubarkan Konstituante dan memberlakukan kembali UUD 1945."],
+  ["Demokrasi Terpimpin","Pada periode ini, kekuasaan politik semakin terpusat pada presiden dan Indonesia mengalami ketegangan politik serta persoalan ekonomi."]
+ ]
+},
+{
+ title:"Masa Orde Baru",
+ intro:"Orde Baru merupakan periode pemerintahan yang berkembang sejak pertengahan 1960-an dan berakhir pada 1998.",
+ sections:[
+  ["Awal Orde Baru","Perubahan politik setelah peristiwa 1965–1966 membawa Soeharto ke posisi kekuasaan dan kemudian menjadi presiden."],
+  ["Pembangunan Ekonomi","Pemerintah menjalankan program pembangunan, pembangunan infrastruktur, serta kebijakan di bidang pertanian dan pendidikan."],
+  ["Kehidupan Politik","Pemerintahan Orde Baru ditandai sentralisasi kekuasaan, pembatasan aktivitas politik, dan pengawasan terhadap pers."],
+  ["Krisis 1997–1998","Krisis ekonomi Asia berdampak besar pada Indonesia dan disertai tuntutan perubahan politik serta reformasi."],
+  ["Berakhirnya Orde Baru","Pada 21 Mei 1998, Soeharto menyatakan berhenti sebagai presiden. Peristiwa tersebut menandai berakhirnya Orde Baru."]
+ ]
+},
+{
+ title:"Era Reformasi",
+ intro:"Era Reformasi dimulai pada 1998 dan ditandai berbagai perubahan dalam sistem politik, hukum, pemerintahan, serta kehidupan masyarakat.",
+ sections:[
+  ["Awal Reformasi","Gerakan Reformasi 1998 mendorong perubahan pemerintahan, demokratisasi, dan pembaruan kehidupan bernegara."],
+  ["Amandemen UUD 1945","UUD 1945 mengalami empat tahap perubahan pada 1999 hingga 2002. Perubahan tersebut memengaruhi struktur lembaga negara dan sistem ketatanegaraan."],
+  ["Pemilu dan Demokrasi","Pemilihan umum berkembang menjadi lebih kompetitif. Pemilihan presiden secara langsung pertama kali dilaksanakan pada 2004."],
+  ["Otonomi Daerah","Pemerintah daerah memperoleh kewenangan lebih besar untuk mengatur sejumlah urusan pemerintahan sesuai ketentuan hukum."],
+  ["Tantangan Masa Kini","Indonesia terus menghadapi tantangan dalam pemberantasan korupsi, pemerataan pembangunan, pendidikan, lingkungan, dan penguatan demokrasi."]
+ ]
 }
-
-function makeList(items) {
-  return `<ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
-}
+];
 
 function showDetail(index) {
   const material = materials[index];
-  const research = researchData[index];
-  if (!material || !research) return;
+  if (!material) return;
 
-  mainSections.forEach(section => section.style.display = 'none');
+  mainSections.forEach(section => {
+    section.style.display = 'none';
+  });
+
   detailTitle.textContent = material.title;
 
   let html = `
     <div class="detail-intro">
-      <strong>Gambaran umum</strong>
-      <p>${escapeHTML(material.intro)}</p>
+      <p>${material.intro}</p>
     </div>
-    <h2>Materi Pembelajaran</h2>`;
+  `;
 
   material.sections.forEach((section, i) => {
-    html += `<h2>${i + 1}. ${escapeHTML(section[0])}</h2><p>${escapeHTML(section[1])}</p>`;
+    html += `
+      <h2>${i + 1}. ${section[0]}</h2>
+      <p>${section[1]}</p>
+    `;
   });
 
-  html += `<h2>Kronologi Peristiwa</h2><div class="timeline">${research.chronology.map(item => `
-    <div class="event"><b>${escapeHTML(item[0])}</b><p>${escapeHTML(item[1])}</p></div>`).join('')}
+  html += `
+    <div class="detail-note">
+      <strong>Catatan belajar:</strong>
+      Materi ini merupakan pengantar. Untuk memahami sejarah secara lebih mendalam,
+      bandingkan berbagai sumber dan perhatikan konteks zamannya.
     </div>
-    <h2>Istilah Penting</h2>${makeList(research.terms)}
-    <h2>Bukti dan Sumber Sejarah</h2>
-    <p>Sejarawan memeriksa asal-usul, waktu, pembuat, tujuan, dan konteks bukti sebelum menggunakannya untuk menyusun penjelasan sejarah.</p>
-    ${makeList(research.evidence)}
-    <h2>Referensi dan Sumber Ilmiah</h2>
-    <p>Daftar berikut membedakan artikel penelitian, arsip, buku, dan modul pembelajaran. Tautan disediakan agar pembaca dapat memeriksa sumber aslinya.</p>
-    <div class="sources">${research.sources.map(source => `
-      <div class="source"><a href="${escapeHTML(source[2])}" target="_blank" rel="noopener noreferrer">${escapeHTML(source[0])} ↗</a>
-      <small>${escapeHTML(source[1])}</small></div>`).join('')}
-    </div>
-    <div class="detail-note"><strong>Catatan historiografi:</strong> ${escapeHTML(research.caution)}</div>
-    <h2>Pertanyaan Kritis</h2>
-    <ol>
-      <li>Apa bukti yang mendukung penjelasan dalam materi ini?</li>
-      <li>Apakah ada sumber lain yang memberikan sudut pandang berbeda?</li>
-      <li>Bagaimana konteks sosial, politik, dan ekonomi pada masa itu?</li>
-      <li>Bagian mana yang merupakan fakta, dan bagian mana yang merupakan interpretasi sejarawan?</li>
-    </ol>
-    <div class="detail-note"><strong>Metode belajar:</strong> Bandingkan sumber primer dan sekunder, periksa konteks, lalu susun kesimpulan berdasarkan bukti. Satu sumber tidak selalu cukup untuk menjelaskan suatu peristiwa.</div>`;
+  `;
 
   detailText.innerHTML = html;
   detailPage.style.display = 'block';
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0, 0);
 }
 
 function closeDetail() {
   detailPage.style.display = 'none';
-  mainSections.forEach(section => section.style.display = '');
-  const periode = document.getElementById('periode');
-  if (periode) window.scrollTo({top:periode.offsetTop,behavior:'smooth'});
+
+  mainSections.forEach(section => {
+    section.style.display = '';
+  });
+
+  window.scrollTo(0, document.getElementById('periode').offsetTop);
 }
 
 cards.forEach(card => {
   const index = Number(card.dataset.index);
-  card.addEventListener('click', () => showDetail(index));
+
+  card.addEventListener('click', () => {
+    showDetail(index);
+  });
+
   card.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -792,18 +881,19 @@ cards.forEach(card => {
   });
 });
 
-const backButton = document.getElementById('backButton');
-if (backButton) backButton.addEventListener('click', closeDetail);
+document.getElementById('backButton').addEventListener('click', closeDetail);
 
-if (search) search.addEventListener('input', () => {
-  const query = search.value.toLocaleLowerCase('id').trim();
+search.addEventListener('input', () => {
+  const q = search.value.toLocaleLowerCase('id');
   let shown = 0;
+
   cards.forEach(card => {
-    const match = card.innerText.toLocaleLowerCase('id').includes(query);
+    const match = card.innerText.toLocaleLowerCase('id').includes(q);
     card.hidden = !match;
     if (match) shown++;
   });
-  if (empty) empty.hidden = shown !== 0;
+
+  empty.hidden = shown !== 0;
 });
 </script>
 
