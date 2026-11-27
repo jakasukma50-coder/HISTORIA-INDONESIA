@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jakasukma50-coder.github.io/HISTORIA-INDONESIA/sitemap.xml
