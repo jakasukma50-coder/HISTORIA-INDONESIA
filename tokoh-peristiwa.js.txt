@@ -1,0 +1,276 @@
+const DATA_TOKOH_PERISTIWA = [
+  {
+    nama: "Raja Mulawarman",
+    era: "Kuno & Klasik",
+    wilayah: "Kalimantan",
+    peran: "Raja Kerajaan Kutai Martadipura (Abad ke-4 M)",
+    peristiwaKunci: "Upacara Vratyastoma & Sedekah 20.000 Ekor Sapi di Waprakeswara",
+    ringkasan: "Membawa Kerajaan Kutai mencapai puncak kemakmuran sebagai kerajaan Hindu tertua di Nusantara dengan tradisi literasi aksara Pallawa dan bahasa Sanskerta.",
+    buktiPrimer: "7 Buah Prasasti Yupa (Muara Kaman, Kutai Kartanegara)"
+  },
+  {
+    nama: "Dapunta Hyang Sri Jayanasa",
+    era: "Kuno & Klasik",
+    wilayah: "Sumatra",
+    peran: "Pendiri & Maharaja Kedatuan Sriwijaya (Abad ke-7 M)",
+    peristiwaKunci: "Ekspedisi Siddhayatra (682 M) & Penaklukan Bumi Jawa",
+    ringkasan: "Memimpin 20.000 pasukan dari Minanga Tamwan untuk menaklukkan wilayah strategis di Sumatra bagian selatan dan Selat Malaka, meletakkan fondasi kemaharajaan maritim Sriwijaya.",
+    buktiPrimer: "Prasasti Kedukan Bukit (682 M) & Prasasti Talang Tuo (684 M)"
+  },
+  {
+    nama: "Gajah Mada & Tribhuwana Tunggadewi",
+    era: "Kuno & Klasik",
+    wilayah: "Jawa",
+    peran: "Mahapatih & Ratu Penguasa Kemaharajaan Majapahit (Abad ke-14 M)",
+    peristiwaKunci: "Penumpasan Pemberontakan Sadeng (1331 M) & Ikrar Sumpah Palapa",
+    ringkasan: "Di bawah kepemimpinan Ratu Tribhuwana Tunggadewi, Gajah Mada mengucapkan Sumpah Palapa yang menjadi titik balik ekspansi penyatuan jaringan maritim Nusantara.",
+    buktiPrimer: "Kitab Pararaton & Kakawin Nagarakretagama (1365 M)"
+  },
+  {
+    nama: "Laksamana Malahayati",
+    era: "Maritim & Kesultanan",
+    wilayah: "Sumatra",
+    peran: "Panglima Armada Inong Balee Kesultanan Aceh Darussalam",
+    peristiwaKunci: "Pertempuran Teluk Haru & Tewasnya Cornelis de Houtman (1599)",
+    ringkasan: "Laksamana laut perempuan pertama di dunia modern yang memimpin armada janda pejuang Aceh, memukul mundur armada Belanda, dan menewaskan Cornelis de Houtman dalam duel satu lawan satu.",
+    buktiPrimer: "Arsip Diplomatik Kesultanan Aceh & Catatan Pelayaran Frederick de Houtman"
+  },
+  {
+    nama: "Sultan Hasanuddin",
+    era: "Maritim & Kesultanan",
+    wilayah: "Sulawesi",
+    peran: "Sultan Gowa ke-16 ('Ayam Jantan dari Timur')",
+    peristiwaKunci: "Perang Makassar (1666–1669) & Perjanjian Bongaya",
+    ringkasan: "Mempertahankan kedaulatan perdagangan bebas di Bandar Somba Opu dari upaya monopoli rempah VOC yang bersekutu dengan Arung Palakka.",
+    buktiPrimer: "Naskah Perjanjian Bongaya (18 November 1667) & Lontara Bilang Gowa"
+  },
+  {
+    nama: "Sultan Baabullah",
+    era: "Maritim & Kesultanan",
+    wilayah: "Maluku",
+    peran: "Sultan Ternate (Penguasa 72 Pulau)",
+    peristiwaKunci: "Pengepungan Benteng Sao Paulo & Pengusiran Portugis dari Ternate (1575)",
+    ringkasan: "Menyatukan kerajaan-kerajaan Maluku setelah pembunuhan ayahnya (Sultan Khairun), mengepung benteng Portugis selama 5 tahun hingga Portugis menyerah tanpa syarat.",
+    buktiPrimer: "Arsip Kolonial Portugis di Goa (India) & Hikayat Ternate"
+  },
+  {
+    nama: "Pangeran Diponegoro",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Jawa",
+    peran: "Pemimpin Perang Jawa (1825–1830)",
+    peristiwaKunci: "Peristiwa Tegalrejo (20 Juli 1825) & Perang Gerilya Semesta",
+    ringkasan: "Memimpin perlawanan rakyat Jawa yang menewaskan lebih dari 15.000 serdadu Belanda dan membuat kas pemerintah kolonial nyaris bangkrut sebelum ditangkap lewat tipu muslihat perundingan di Magelang.",
+    buktiPrimer: "Naskah Asli Babad Diponegoro (Warisan Ingatan Dunia UNESCO)"
+  },
+  {
+    nama: "Cut Nyak Dien & Teuku Umar",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Sumatra",
+    peran: "Panglima Perang Aceh (1873–1905)",
+    peristiwaKunci: "Siasat Penyerahan Pura-Pura Teuku Umar (1893) & Gerilya Hutan Meulaboh",
+    ringkasan: "Melancarkan perang rakyat semesta melawan ekspedisi militer Belanda selama lebih dari tiga dekade; Cut Nyak Dien tetap memimpin gerilya di pedalaman meski dalam kondisi renta dan rabun.",
+    buktiPrimer: "Laporan Militer Ekspedisi Aceh J.B. van Heutsz & Arsip Fotografi KITLV"
+  },
+  {
+    nama: "I Gusti Ketut Jelantik",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Bali & Nusa Tenggara",
+    peran: "Patih Kerajaan Buleleng, Bali",
+    peristiwaKunci: "Perang Jagaraga (1848–1849) & Pertahanan Hukum Tawan Karang",
+    ringkasan: "Menolak tuntutan penghapusan hak Tawan Karang oleh Belanda dan membangun benteng pertahanan 'Supit Urang' di Jagaraga yang sempat memukul mundur dua ekspedisi militer Belanda.",
+    buktiPrimer: "Surat Balasan Patih Jelantik kepada Komisaris Belanda & Arsip Ekspedisi Bali"
+  },
+  {
+    nama: "R.A. Kartini",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Jawa",
+    peran: "Pelopor Emansipasi Perempuan & Pendidikan Pribumi",
+    peristiwaKunci: "Pendirian Sekolah Gadis Jepara (1903) & Korespondensi Kritik Kolonial",
+    ringkasan: "Mengkritik feodalisme adat, poligami, dan diskriminasi pendidikan kolonial melalui tulisan-tulisannya yang menginspirasi kebangkitan kesadaran kaum terpelajar Hindia Belanda.",
+    buktiPrimer: "Kumpulan Surat Asli kepada Rosa Abendanon & Stella Zeehandelaar (1899–1904)"
+  },
+  {
+    nama: "Tirto Adhi Soerjo",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Jawa",
+    peran: "Bapak Pers Nasional & Pendiri Sarekat Priyayi",
+    peristiwaKunci: "Penerbitan Surat Kabar Medan Prijaji (1907)",
+    ringkasan: "Menggunakan jurnalisme berbahasa Melayu sebagai senjata hukum dan politik untuk membela rakyat kecil dari kesewenang-wenangan pejabat kolonial dan pangreh praja.",
+    buktiPrimer: "Arsip Surat Kabar Medan Prijaji & Poetri Hindia (Koleksi Perpusnas RI)"
+  },
+  {
+    nama: "Mohammad Hatta & Sutan Sjahrir",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Sumatra",
+    peran: "Proklamator, Perdana Menteri Pertama & Arsitek Diplomasi RI",
+    peristiwaKunci: "Peristiwa Rengasdengklok (16 Agustus 1945) & Konferensi Meja Bundar (1949)",
+    ringkasan: "Memadukan strategi revolusi kemerdekaan dan diplomasi tingkat tinggi di forum PBB hingga Belanda mengakui kedaulatan penuh Republik Indonesia pada Desember 1949.",
+    buktiPrimer: "Naskah Proklamasi 17 Agustus 1945 & Risalah KMB Den Haag 1949"
+  },
+  {
+    nama: "Jenderal Soedirman",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Jawa",
+    peran: "Panglima Besar Tentara Nasional Indonesia Pertama",
+    peristiwaKunci: "Palagan Ambarawa (1945) & Perang Gerilya 7 Bulan (1948–1949)",
+    ringkasan: "Dalam kondisi sakit paru-paru berat, memimpin perang gerilya sejauh lebih dari 1.000 km melintasi Jawa Tengah dan Timur saat Agresi Militer Belanda II untuk membuktikan eksistensi TNI dan RI.",
+    buktiPrimer: "Perintah Siasat No. 1 Tahun 1948 & Catatan Perjalanan Gerilya Tjokropranolo"
+  },
+  {
+    nama: "Frans Kaisiepo & Silas Papare",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Papua",
+    peran: "Pahlawan Nasional Integrasi Papua ke NKRI",
+    peristiwaKunci: "Konferensi Malino (1946) & Pembentukan Partai Kemerdekaan Indonesia Irian",
+    ringkasan: "Mempopulerkan nama 'Irian' (Ikut Republik Indonesia Anti-Nederland) di forum internasional serta berjuang menyatukan Papua kembali ke pangkuan Republik Indonesia.",
+    buktiPrimer: "Risalah Konferensi Malino 1946 & Dokumen Perjanjian New York 1962"
+  },
+//...tokoh ke-2 sampai ke-14
+  ,
+  {
+    nama: "Raja Purnawarman",
+    era: "Kuno & Klasik",
+    wilayah: "Jawa",
+    peran: "Maharaja Kerajaan Tarumanagara (Abad ke-5 M)",
+    peristiwaKunci: "Penggalian Sungai Candrabhaga & Gomati Sepanjang 12 Km",
+    ringkasan: "Memimpin proyek rekayasa irigasi dan pengendalian banjir raksasa di pesisir utara Jawa Barat dalam waktu 21 hari demi menopang pertanian dan perdagangan maritim.",
+    buktiPrimer: "Prasasti Tugu (Cilincing, Jakarta Utara) & Prasasti Ciaruteun (Bogor)"
+  },
+  {
+    nama: "Prabu Airlangga",
+    era: "Kuno & Klasik",
+    wilayah: "Jawa",
+    peran: "Pendiri Kerajaan Kahuripan (Abad ke-11 M)",
+    peristiwaKunci: "Pembangunan Bendungan Waringin Sapta & Pembagian Kerajaan (Janggala–Panjalu)",
+    ringkasan: "Menyatukan kembali Jawa Timur setelah peristiwa Pralaya, membangun infrastruktur bendungan Sungai Brantas, serta mendorong lahirnya karya sastra Kakawin Arjunawiwaha.",
+    buktiPrimer: "Prasasti Pucangan (Calcutta Stone) & Prasasti Kamalagyan (1037 M)"
+  },
+  {
+    nama: "Sultan Agung Hanyokrokusumo",
+    era: "Maritim & Kesultanan",
+    wilayah: "Jawa",
+    peran: "Sultan Mataram Islam Terbesar (1613–1645)",
+    peristiwaKunci: "Penyerbuan Besar ke Benteng VOC Batavia (1628 & 1629)",
+    ringkasan: "Menyatukan hampir seluruh tanah Jawa, melancarkan dua ekspedisi militer besar-besaran untuk mengusir VOC dari Batavia, serta memadukan kalender Hijriah dan Saka menjadi Kalender Jawa.",
+    buktiPrimer: "Arsip Daghregister Kastel Batavia (1628–1629) & Serat Sastra Gending"
+  },
+  {
+    nama: "Pangeran Antasari",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Kalimantan",
+    peran: "Pemimpin Perang Banjar (1859–1862)",
+    peristiwaKunci: "Penyerbuan Tambang Batu Bara Oranje-Nassau di Pengaron (1859)",
+    ringkasan: "Mengobarkan semboyan 'Haram Manyarah Waja Sampai Kaputing' untuk menyatukan suku Banjar dan Dayak menentang intervensi Belanda atas takhta Kesultanan Banjar.",
+    buktiPrimer: "Laporan Militer Kolonial Ekspedisi Borneo Selatan & Hikayat Banjar"
+  },
+  {
+    nama: "Kapitan Pattimura (Thomas Matulessy)",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Maluku",
+    peran: "Panglima Perang Rakyat Maluku (1817)",
+    peristiwaKunci: "Perebutan Benteng Duurstede di Pulau Saparua (16 Mei 1817)",
+    ringkasan: "Memimpin perlawanan rakyat Maluku menentang kembalinya monopoli perdagangan rempah dan kerja paksa setelah peralihan kekuasaan dari Inggris ke Belanda.",
+    buktiPrimer: "Proklamasi Haria (1817) & Berkas Pengadilan Kolonial di Ambon"
+  },
+  {
+    nama: "Tuanku Imam Bonjol",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Sumatra",
+    peran: "Pemimpin Perang Padri di Minangkabau (1821–1837)",
+    peristiwaKunci: "Konsolidasi Adat Basandi Syarak & Pertahanan Benteng Bonjol",
+    ringkasan: "Menyatukan kaum Padri dan kaum Adat melawan ekspansi militer Belanda di Sumatra Barat serta mempertahankan Benteng Bonjol selama bertahun-tahun.",
+    buktiPrimer: "Naskah Memoar Tuanku Imam Bonjol (Ditulis di Pengasingan Manado)"
+  },
+  {
+    nama: "Sisingamangaraja XII",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Sumatra",
+    peran: "Raja-Imam Tanah Batak & Panglima Perang Batak (1878–1907)",
+    peristiwaKunci: "Perang Gerilya 29 Tahun di Tapanuli & Dairi",
+    ringkasan: "Menolak aneksasi wilayah Tanah Batak oleh pemerintah Hindia Belanda dan bertahan melakukan perang gerilya hingga gugur di hutan Dairi pada Juni 1907.",
+    buktiPrimer: "Surat-Surat Korespondensi Sisingamangaraja XII & Laporan Pasukan Marsose"
+  },
+  {
+    nama: "Ki Hadjar Dewantara",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Jawa",
+    peran: "Bapak Pendidikan Nasional & Pendiri Taman Siswa",
+    peristiwaKunci: "Tulisan 'Als Ik Eens Nederlander Was' (1913) & Pendirian Taman Siswa (1922)",
+    ringkasan: "Mengkritik keras perayaan 100 tahun kemerdekaan Belanda di tanah jajahan hingga diasingkan, lalu mendirikan Perguruan Taman Siswa untuk memerdekakan pendidikan rakyat pribumi.",
+    buktiPrimer: "Brosur 'Seandainya Aku Seorang Belanda' (1913) & Asas Taman Siswa 1922"
+  },
+  {
+    nama: "H.O.S. Tjokroaminoto",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Jawa",
+    peran: "Ketua Sarekat Islam & Guru Para Pemimpin Bangsa",
+    peristiwaKunci: "Kongres Nasional Sarekat Islam Pertama (1916) & Tuntutan Zelfbestuur",
+    ringkasan: "Mengubah Sarekat Islam menjadi organisasi massa politik modern pertama di Hindia Belanda dengan jutaan anggota serta membina tokoh-tokoh muda seperti Soekarno, Musso, dan Kartosuwiryo.",
+    buktiPrimer: "Arsip Pidato Kongres Sarekat Islam & Surat Kabar Oetoesan Hindia"
+  },
+  {
+    nama: "Tan Malaka",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Sumatra",
+    peran: "Pemikir Revolusioner & Penggagas Konsep Republik Indonesia",
+    peristiwaKunci: "Penulisan Buku 'Naar de Republiek Indonesia' (1925)",
+    ringkasan: "Merumuskan gagasan negara berbentuk republik yang merdeka penuh jauh sebelum para pemimpin pergerakan lainnya, serta menggerakkan solidaritas anti-kolonial lintas Asia.",
+    buktiPrimer: "Naskah Asli 'Naar de Republiek Indonesia' (1925) & 'Madilog' (1943)"
+  },
+  {
+    nama: "Mohammad Husni Thamrin",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Jawa",
+    peran: "Pemimpin Fraksi Nasional di Volksraad (Dewan Rakyat)",
+    peristiwaKunci: "Mosi Thamrin (1939) & Gabungan Politik Indonesia (GAPI)",
+    ringkasan: "Memperjuangkan perbaikan nasib rakyat Betawi dan kaum bumiputra melalui jalur parlemen kolonial serta mendesak penggunaan istilah 'Indonesia' secara resmi.",
+    buktiPrimer: "Notulensi Sidang Volksraad Hindia Belanda (1927–1941)"
+  },
+  {
+    nama: "Rohana Kudus",
+    era: "Kolonial & Pergerakan",
+    wilayah: "Sumatra",
+    peran: "Jurnalis Perempuan Pertama Indonesia & Pendiri Kerajinan Amai Setia",
+    peristiwaKunci: "Penerbitan Surat Kabar 'Soenting Melajoe' (1912)",
+    ringkasan: "Mendirikan surat kabar perempuan pertama yang seluruh redaksi dan penulisnya adalah perempuan, sekaligus membangun sekolah keterampilan dan koperasi mandiri bagi perempuan Minangkabau.",
+    buktiPrimer: "Arsip Surat Kabar Soenting Melajoe (1912–1921)"
+  },
+  {
+    nama: "Ir. Soekarno",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Jawa",
+    peran: "Proklamator, Penggali Pancasila & Presiden Pertama RI",
+    peristiwaKunci: "Pidato Lahirnya Pancasila (1 Juni 1945) & Konferensi Asia-Afrika (1955)",
+    ringkasan: "Merumuskan dasar falsafah negara Pancasila, membacakan Proklamasi Kemerdekaan 17 Agustus 1945, dan mempelopori gerakan solidaritas bangsa-bangsa Asia-Afrika di Bandung.",
+    buktiPrimer: "Naskah Proklamasi 1945, Risalah Sidang BPUPK & Pidato KAA 1955"
+  },
+  {
+    nama: "Sam Ratulangi",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Sulawesi",
+    peran: "Gubernur Pertama Sulawesi & Anggota PPKI",
+    peristiwaKunci: "Petisi Rakyat Sulawesi (1946) Menolak Kembalinya Kekuasaan Belanda",
+    ringkasan: "Menggalang dukungan 540 pemuka rakyat Sulawesi untuk menyatakan kesetiaan mutlak kepada Republik Indonesia di hadapan pasukan Sekutu dan NICA hingga diasingkan ke Serui, Papua.",
+    buktiPrimer: "Dokumen Petisi Ratulangi (1946) & Filsafat 'Si Tou Timou Tumou Tou'"
+  },
+  {
+    nama: "I Gusti Ngurah Rai",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Bali & Nusa Tenggara",
+    peran: "Komandan Resimen Ciung Wanara (TKR Sunda Kecil)",
+    peristiwaKunci: "Pertempuran Puputan Margarana (20 November 1946)",
+    ringkasan: "Menolak membubarkan pasukan Republik di Bali setelah Perjanjian Linggarjati dan memimpin pertempuran habis-habisan (puputan) bersama seluruh pasukannya melawan militer Belanda.",
+    buktiPrimer: "Surat Balasan Ngurah Rai kepada Letkol Ter Meulen (18 November 1946)"
+  },
+  {
+    nama: "B.J. Habibie",
+    era: "Kemerdekaan & Modern",
+    wilayah: "Sulawesi",
+    peran: "Presiden ke-3 RI, Ilmuwan Dirgantara & Arsitek Transisi Demokrasi",
+    peristiwaKunci: "Penerbangan Perdana N-250 Gatotkaca (1995) & Reformasi Pers/Pemilu 1998–1999",
+    ringkasan: "Memimpin transisi damai Indonesia dari era otoritarian menuju demokrasi dengan membebaskan tahanan politik, mencabut pembredelan pers, serta menstabilkan nilai tukar rupiah pascakrisis 1998.",
+    buktiPrimer: "UU Kebebasan Pers No. 40/1999, UU Otonomi Daerah & Cetak Biru N-250"
+  }
+];
+
+
